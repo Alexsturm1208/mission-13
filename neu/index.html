@@ -258,7 +258,7 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--acc);box-shadow:0
 .ct{margin:3px 0 0;font-size:14px;line-height:1.4;color:var(--ink);min-height:40px}
 
 /* Spiel 1: Datenstrom */
-#b1,#b2,#b3,#b4,#cipher,#del,#wheels{display:none}
+#b1,#b2,#b4,#wheels{display:none}
 .code input{pointer-events:none}
 .rain{position:relative;height:280px;margin-top:14px;border-radius:14px;overflow:hidden;background:#02050A;border:1px solid var(--line2);touch-action:manipulation}
 .rain canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -282,7 +282,6 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--acc);box-shadow:0
 .fuse.off{opacity:.5}.fuse.off i{background:#26354D;box-shadow:inset 0 -5px 0 rgba(0,0,0,.3)}
 
 /* Spiel 3: Drehscheibe */
-.slot button{pointer-events:none}
 .wvs{display:block;width:100%;height:auto;margin-top:12px;border-radius:10px;background:#02060C;border:1px solid var(--line)}
 #wv{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .dial{position:relative;width:min(290px,100%);margin:14px auto 0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;filter:drop-shadow(0 18px 24px rgba(0,0,0,.7))}
@@ -363,8 +362,8 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--acc);box-shadow:0
 <div class="sub">ESCAPE ROOM <i>×</i> INDOOR-FUSSBALL</div>
 <div class="chips"><span class="chip">4 PRÜFUNGEN</span><span class="chip">CA. 6 MIN</span><span class="chip">NUR MIT KARTE</span></div>
 <div class="dock">
-<label for="name">Agent identifizieren</label>
-<input class="f" id="name" maxlength="40" autocomplete="name" placeholder="Dein Vor- und Nachname">
+<label for="name">Agent identifizieren · Vorname</label>
+<input class="f" id="name" maxlength="20" autocomplete="given-name" autocapitalize="words" placeholder="Dein Vorname">
 <button class="scan" id="scan" aria-label="Fingerabdruck scannen: antippen, um die Mission zu starten">
 <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24" fill="none" stroke="rgba(198,244,50,.2)" stroke-width="3"></circle><circle id="ring" cx="27" cy="27" r="24" fill="none" stroke="#C6F432" stroke-width="3" stroke-dasharray="151" stroke-dashoffset="151" stroke-linecap="round" transform="rotate(-90 27 27)"></circle><g class="fp" fill="none" stroke="#C6F432" stroke-width="1.6" stroke-linecap="round"><path d="M19 33c0-6 3-10 8-10s8 4 8 10"></path><path d="M23 35c0-5 1.5-8 4-8s4 3 4 8"></path><path d="M27 31v7"></path><path d="M16 27c1-7 5-11 11-11s10 4 11 11"></path></g><line class="scanline" x1="15" y1="27" x2="39" y2="27" stroke="#FF3B47" stroke-width="1.6"></line></svg>
 <div><b>Fingerabdruck scannen</b><span>Antippen, um die Mission zu starten</span></div>
@@ -397,7 +396,7 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--acc);box-shadow:0
 </div>
 
 <div id="l2" class="lv hide">
-<div class="lhead"><span class="lnum" aria-hidden="true">02</span><div class="eyebrow">Prüfung 2 von 4</div><h2>Laser abschalten</h2><p>Vier Sicherungen halten das Lasergitter am Laufen. Der Funkcode auf deiner Karte verrät die Reihenfolge: Schalte sie von 1 bis 4 ab.</p></div>
+<div class="lhead"><span class="lnum" aria-hidden="true">02</span><div class="eyebrow">Prüfung 2 von 4</div><h2>Laser abschalten</h2><p>Vier Sicherungen halten das Lasergitter am Laufen. Auf deiner Karte steht, welche davon die Hauptsicherung ist. Tippe sie an.</p></div>
 <div class="stage" id="st2"></div>
 <div class="cmap" data-spot="B"></div>
 <div class="dev"><div class="devbar"><span class="dots"><i></i><i></i><i></i></span><span>SICHERUNG · LASERGITTER</span><span id="lz" style="color:var(--red)">● AKTIV</span></div>
@@ -408,11 +407,11 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--acc);box-shadow:0
 </div>
 
 <div id="l3" class="lv hide">
-<div class="lhead"><span class="lnum" aria-hidden="true">03</span><div class="eyebrow">Prüfung 3 von 4</div><h2>Der Funkspruch</h2><p>Auf deiner Karte steht ein abgefangener Funkspruch aus drei Zahlen. Dreh die Scheibe nacheinander auf jede Zahl und raste sie ein.</p></div>
+<div class="lhead"><span class="lnum" aria-hidden="true">03</span><div class="eyebrow">Prüfung 3 von 4</div><h2>Der Funkspruch</h2><p>Auf deiner Karte steht ein abgefangener Funkspruch aus drei Zahlen. Jede Zahl ist ein Buchstabe. Tippe in der Codetabelle auf die passenden Buchstaben.</p></div>
 <div class="stage" id="st3"></div>
 <div class="cmap" data-spot="R"></div>
 <div class="dev"><div class="devbar"><span class="dots"><i></i><i></i><i></i></span><span>FUNKDECODER · A=1</span><span>●</span></div>
-<div class="devbody"><div class="slots" id="slots"></div><svg class="wvs" viewBox="0 0 204 40" aria-hidden="true"><path id="wv" d="M0 20H204" stroke="#FF3B47"></path></svg><div class="dial" id="dial"></div><div class="drow"><button class="ghost" id="dprev" aria-label="Eine Zahl zurück">◀</button><button class="cta" id="dlock">Einrasten</button><button class="ghost" id="dnext" aria-label="Eine Zahl weiter">▶</button></div><div class="cipher" id="cipher"></div><button class="ghost del" id="del">Letzten Buchstaben löschen</button><button class="cta" id="b3">Funkspruch prüfen</button><div class="msg" id="m3"></div></div></div>
+<div class="devbody"><div class="slots" id="slots"></div><svg class="wvs" viewBox="0 0 204 40" aria-hidden="true"><path id="wv" d="M0 20H204" stroke="#FF3B47"></path></svg><div class="cipher" id="cipher"></div><button class="ghost del" id="del">Letzten Buchstaben löschen</button><button class="cta" id="b3">Funkspruch prüfen</button><div class="msg" id="m3"></div></div></div>
 </div>
 
 <div id="l4" class="lv hide">
@@ -529,8 +528,8 @@ $('snd').addEventListener('click',()=>{sound=!sound;$('wave').style.display=soun
 /* tips */
 const TIPS={
  1:['Innen links im Brief sind fünf Buchstaben orange und fett gedruckt.','Lies sie der Reihe nach: Das Wort hat mit roten Strahlen zu tun.'],
- 2:['Der Funkcode steht auf der Rückseite: Unter jedem Farbpunkt steht eine Zahl von 1 bis 4.','Die Zahl ist die Reihenfolge. Fang mit der Farbe an, unter der die 1 steht.'],
- 3:['Der Funkspruch steht innen rechts im Einsatzplan. Dreh die Scheibe zuerst auf die 20.','Das Wort hat drei Buchstaben und ist beim Fußball das Ziel.'],
+ 2:['Schau auf die Rückseite deiner Karte: Dort steht die Farbe der Hauptsicherung.','Es ist nur eine einzige Sicherung. Tippe die Farbe an, die auf der Karte steht.'],
+ 3:['Der Funkspruch steht innen rechts im Einsatzplan. Zahl 20 ist der Buchstabe T.','Das Wort hat drei Buchstaben und ist beim Fußball das Ziel.'],
  4:['Oben auf der Rückseite steht „Akte“ mit einer Nummer.','Lass den Schrägstrich weg: Die vier Ziffern sind der Code.']};
 const used={};
 const closeTip=()=>{const t=document.querySelector('.toast');if(t)t.remove()};
@@ -641,8 +640,8 @@ const RADIO_ICON='<svg width="26" height="26" viewBox="0 0 26 26" fill="none" st
 const COMM=`<div class="comm"><span class="jf">${RADIO_ICON}</span><div><small>ZENTRALE · ASSISTENT VON AGENT J. <i></i></small><p class="ct"></p></div></div>`;
 [1,2,3,4,5,6].forEach(n=>{$('st'+n).innerHTML=COMM});
 const MSG={1:()=>`Zentrale an Agent ${name.split(' ')[0]}. Hier spricht der Assistent von Agent J. Deine Einladungskarte ist dein Werkzeug. Fang das Geheimwort aus dem Datenstrom!`,
-  2:()=>'Sehr gut. Jetzt versperrt ein Lasergitter den Gang. Der Funkcode auf deiner Karte verrät die Reihenfolge der Sicherungen.',
-  3:()=>'Die Laser sind aus! Wir haben einen Funkspruch abgefangen. Dreh die Scheibe auf die drei Zahlen.',
+  2:()=>'Sehr gut. Jetzt versperrt ein Lasergitter den Gang. Deine Karte verrät dir, welche Sicherung du abschalten musst.',
+  3:()=>'Die Laser sind aus! Wir haben einen Funkspruch abgefangen. Entschlüssle die drei Zahlen mit der Codetabelle.',
   4:()=>'Letzte Hürde: der Tresor. Die Aktennummer auf deiner Karte ist der Code.',
   5:()=>'Mission erfüllt. Agent J. braucht jetzt nur noch deine Zusage. Zentrale, Ende.',
   6:()=>'Der Tresor ist offen! Agent J. hat noch einen Auftrag: Schieß das Siegtor!'};
@@ -672,27 +671,16 @@ $('lroom').innerHTML=`<svg viewBox="0 0 320 200" aria-hidden="true"><rect width=
 <circle class="bdoor" cx="160" cy="104" r="34" fill="#16223A" stroke="#4A5E82" stroke-width="3"/><g stroke="#8FA3C6" stroke-width="4" stroke-linecap="round"><line x1="160" y1="84" x2="160" y2="124"/><line x1="140" y1="104" x2="180" y2="104"/></g><circle cx="160" cy="104" r="7" fill="#C6F432"/><circle class="bl" cx="160" cy="60" r="4"/>
 ${COL.map(c=>BEAMS[c[0]].map((b,i)=>`<line class="lzb c${c[0]}" style="color:${c[2]};animation-delay:${i*.4}s" stroke="${c[2]}" x1="${b[0]}" y1="${b[1]}" x2="${b[2]}" y2="${b[3]}"/><circle cx="${b[0]}" cy="${b[1]}" r="3.5" fill="${c[2]}" class="lzb c${c[0]}" style="color:${c[2]}"/><circle cx="${b[2]}" cy="${b[3]}" r="3.5" fill="${c[2]}" class="lzb c${c[0]}" style="color:${c[2]}"/>`).join('')).join('')}
 <rect class="alm" width="320" height="200" fill="#FF2E3A" opacity="0"/></svg>`;
-const ORD=Object.keys(WIRES).sort((a,b)=>WIRES[a]-WIRES[b]);let fi=0;
+const FUSE='B';let fdone=false;               // Farbe auf der Karte: B = Blau
 $('fuses').innerHTML=COL.map(c=>`<button class="fuse" data-f="${c[0]}" style="--c:${c[2]}" aria-label="Sicherung ${c[1]}"><i></i><span>${c[1]}</span></button>`).join('');
-$('fuses').addEventListener('click',e=>{const b=e.target.closest('.fuse');if(!b||b.classList.contains('off')||fi>=4)return;const k=b.dataset.f;
-  if(k===ORD[fi]){fi++;b.classList.add('off');document.querySelectorAll('.lzb.c'+k).forEach(l=>l.classList.add('off'));tone(1400,.08,'square',.04);tone(300,.25,'sawtooth',.03,80);buzz(40);conn[k]=WIRES[k];draw();say('m2','',true);if(fi===4){$('lroom').classList.add('clear');$('b2').click()}}
-  else{fails++;sfx.bad();const r=$('lroom');r.classList.remove('alarm');void r.offsetWidth;r.classList.add('alarm');say('m2','Alarm! Das war nicht die richtige Reihenfolge. Schau auf den Funkcode.',false)}});
+$('fuses').addEventListener('click',e=>{const b=e.target.closest('.fuse');if(!b||fdone)return;const k=b.dataset.f;
+  if(k===FUSE){fdone=true;sfx.ok();buzz(60);say('m2','',true);
+    ['R','G','Y','B'].forEach((c,i)=>setTimeout(()=>{document.querySelectorAll('.lzb.c'+c).forEach(l=>l.classList.add('off'));document.querySelector('.fuse[data-f="'+c+'"]').classList.add('off');tone(1400-i*150,.08,'square',.04);conn[c]=WIRES[c];draw()},250+i*280));
+    setTimeout(()=>{$('lroom').classList.add('clear');$('b2').click()},1500)}
+  else{fails++;sfx.bad();const r=$('lroom');r.classList.remove('alarm');void r.offsetWidth;r.classList.add('alarm');say('m2','Alarm! Das war die falsche Sicherung. Schau auf deine Karte.',false)}});
 
-/* --- Spiel 3: Drehscheibe --- */
-const STEP=360/26;let dsel=0,da=0,dragA=null,wraf=0;
-const dial=$('dial');
-dial.innerHTML=`<svg viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="dg1" cx=".4" cy=".35"><stop offset="0" stop-color="#2A3B5C"/><stop offset="1" stop-color="#0C1424"/></radialGradient></defs><circle cx="150" cy="150" r="148" fill="#070C16" stroke="#4A5E82" stroke-width="2"/><g id="dring"><circle cx="150" cy="150" r="141" fill="url(#dg1)"/>${[...AL].map((c,i)=>`<g transform="rotate(${(i*STEP).toFixed(2)} 150 150)"><line x1="150" y1="12" x2="150" y2="22" stroke="#8FA3C6" stroke-width="2"/><text x="150" y="42" class="dn">${i+1}</text><text x="150" y="62" class="dl2">${c}</text></g>`).join('')}</g><circle cx="150" cy="150" r="76" fill="#02050A" stroke="#C6F432" stroke-width="1.5"/><text x="150" y="172" id="dnum" class="dbig">1</text><text x="150" y="198" class="dsm">ZAHL</text><path d="M150 28l-11-22h22z" fill="#C6F432" stroke="#071009" stroke-width="1.5"/></svg>`;
-const setD=()=>{$('dring').style.transform=`rotate(${da}deg)`;const o=dsel;dsel=((Math.round(-da/STEP)%26)+26)%26;$('dnum').textContent=dsel+1;if(dsel!==o)tone(900,.02,'square',.02)};
-const ang=e=>{const r=dial.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
-dial.addEventListener('pointerdown',e=>{dragA=ang(e);dial.classList.add('drag');try{dial.setPointerCapture(e.pointerId)}catch(_){}});
-dial.addEventListener('pointermove',e=>{if(dragA===null)return;const a=ang(e);let d=a-dragA;if(d>180)d-=360;if(d<-180)d+=360;dragA=a;da+=d;setD()});
-const dend=()=>{if(dragA===null)return;dragA=null;dial.classList.remove('drag');da=Math.round(da/STEP)*STEP;setD()};
-['pointerup','pointercancel'].forEach(ev=>dial.addEventListener(ev,dend));
-$('dprev').addEventListener('click',()=>{da+=STEP;setD()});
-$('dnext').addEventListener('click',()=>{da-=STEP;setD()});
-$('dlock').addEventListener('click',()=>{const k=dec.filter(Boolean).length;if(k>=3)return;const L=AL[dsel];
-  if(L===RADIO[k]){dec[k]=L;act=Math.min(2,k+1);paint();sfx.ok();buzz(40);say('m3','',true);if(k===2){$('dlock').disabled=true;$('b3').click()}}
-  else{fails++;sfx.bad();shake($('slots'));say('m3','Die '+(dsel+1)+' ist nicht Zahl '+(k+1)+' im Funkspruch. Schau auf die Karte.',false)}});
+/* --- Spiel 3: Codetabelle + Funksignal --- */
+let wraf=0;
 function wave(){cancelAnimationFrame(wraf);const p=$('wv'),COLS=['#FF3B47','#FF8A3D','#EAB308','#3DDC84'];
   const f=t=>{if(cur!==3)return;const k=dec.filter(Boolean).length,nz=[1,.6,.3,0][k];let d='';
     for(let x=0;x<=204;x+=4){const y=20+Math.sin(x*.07+t*.004)*9*(1-nz*.5)+nz*(Math.sin(x*.9+t*.03)*5+Math.sin(x*.37-t*.021)*4+(Math.random()-.5)*5);d+=(x?'L':'M')+x+' '+y.toFixed(1)}
