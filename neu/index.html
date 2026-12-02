@@ -235,7 +235,7 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--acc);box-shadow:0
 .credits b{display:block;color:var(--mute);font-weight:500;margin-top:8px}
 .snd{position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:40;width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;background:rgba(14,24,42,.88);border:1px solid var(--line2);display:grid;place-items:center;backdrop-filter:blur(8px)}
 
-/* ================= V2: Avatar, Szenen, Funk ================= */
+/* ================= V3: neue Spiele ================= */
 #bgfx{position:fixed;inset:0;z-index:0;pointer-events:none}
 .wipe{position:fixed;inset:0;z-index:58;pointer-events:none;overflow:hidden}
 .wipe i{position:absolute;top:-20%;bottom:-20%;width:34%;left:-60%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(198,244,50,.2),rgba(198,244,50,.55),transparent)}
@@ -243,73 +243,89 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--acc);box-shadow:0
 .wipe.go i:nth-child(2){animation-delay:.09s;opacity:.5}
 @keyframes wp{to{left:130%}}
 
-/* avatar */
-.avs{display:block}
-.avs .eye{transform-origin:60px 66px;animation:blink 4.2s infinite}
-@keyframes blink{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.1)}}
-.avbox{position:relative;margin-top:14px;border-radius:22px;border:1px solid var(--line2);background:radial-gradient(80% 70% at 50% 100%,rgba(198,244,50,.2),transparent 70%),linear-gradient(180deg,#0F1A2E,#060B15);overflow:hidden;display:grid;justify-items:center;padding:16px 14px 0;box-shadow:0 30px 60px -24px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06)}
-.avbox::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(130,160,200,.07) 1px,transparent 1px) 0 0/100% 22px,linear-gradient(90deg,rgba(130,160,200,.07) 1px,transparent 1px) 0 0/22px 100%;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)}
-.avbox::after{content:"";position:absolute;left:0;right:0;height:60px;background:linear-gradient(transparent,rgba(198,244,50,.16),transparent);animation:sweep 3.4s linear infinite}
-.plat{position:absolute;left:50%;bottom:-118px;width:230px;height:230px;margin-left:-115px;border-radius:50%;transform:rotateX(74deg);background:radial-gradient(circle,rgba(198,244,50,.35),transparent 68%);box-shadow:0 0 50px rgba(198,244,50,.5)}
-.plat::before{content:"";position:absolute;inset:6px;border-radius:50%;border:4px dashed rgba(198,244,50,.75);animation:rot 9s linear infinite}
-#avbig{position:relative;z-index:1;animation:flt 3s ease-in-out infinite alternate;filter:drop-shadow(0 14px 18px rgba(0,0,0,.6))}
-@keyframes flt{from{transform:translateY(5px)}to{transform:translateY(-3px)}}
-.cnrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding:8px 10px 8px 14px;border-radius:16px;background:rgba(198,244,50,.07);border:1px solid rgba(198,244,50,.3)}
-.cnrow small{display:block;font:500 10px "JetBrains Mono";letter-spacing:2px;color:var(--mute)}
-.cnrow b{display:block;font:400 28px/1.1 "Bebas Neue";letter-spacing:2px;color:var(--acc);text-shadow:0 0 16px rgba(198,244,50,.4)}
-.og{display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;gap:8px;margin-top:10px}
-.og label{margin:0}
-.ol{display:flex;gap:6px;flex-wrap:wrap}
-.swt{width:36px;height:36px;min-height:36px;margin-right:2px;padding:0;border-radius:50%;background:var(--c);border:2px solid rgba(255,255,255,.2);box-shadow:inset 0 -4px 6px rgba(0,0,0,.25)}
-.swt.on{border-color:#fff;box-shadow:0 0 0 3px rgba(198,244,50,.65),0 0 16px rgba(198,244,50,.5)}
-.chp{min-height:36px;padding:0 9px;border-radius:18px;font-size:12px;background:rgba(20,32,54,.9);border:1px solid var(--line2);color:var(--mute)}
-.chp.on{background:var(--acc);color:#071009;border-color:var(--acc)}
-.agent .av{width:34px;height:34px;overflow:hidden;place-items:start center;border-radius:11px}
-
-/* stage */
-.stage{position:relative;margin:14px 0 0;border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:#050A14;box-shadow:0 20px 40px -20px rgba(0,0,0,.9);transition:border-color .4s,box-shadow .4s}
-.stage.won{border-color:rgba(61,220,132,.6);box-shadow:0 0 30px rgba(61,220,132,.25)}
-.sv{position:relative;aspect-ratio:32/13;overflow:hidden}
-.sv>svg{position:absolute;inset:0;width:100%;height:100%}
-.sv::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/100% 3px,radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
-.tok{position:absolute;left:4%;bottom:-7%;width:19%;z-index:2;transition:left 1.5s cubic-bezier(.5,0,.3,1) 1.1s;filter:drop-shadow(0 6px 10px rgba(0,0,0,.7))}
-.tok svg{width:100%;height:auto;animation:bob 1.1s ease-in-out infinite alternate}
-@keyframes bob{to{transform:translateY(-3px)}}
-#st2.won .tok{left:66%}
-.comm{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(18,30,52,.9),rgba(8,14,26,.95))}
-.comm:first-child{border-top:0}
+/* Funkspruch von Agent J. */
+.stage{position:relative;margin:14px 0 0;border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:#050A14;box-shadow:0 20px 40px -20px rgba(0,0,0,.9)}
+.comm{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:linear-gradient(180deg,rgba(18,30,52,.9),rgba(8,14,26,.95))}
 .jf{flex:none;position:relative;width:46px;height:46px;border-radius:50%;overflow:hidden;border:2px solid var(--acc);box-shadow:0 0 14px rgba(198,244,50,.45);background:#0A1220}
 .jf img{position:absolute;width:300%;max-width:none;left:-97%;top:-38%}
 .comm small{display:flex;align-items:center;gap:6px;font:500 9px "JetBrains Mono";letter-spacing:2px;color:var(--acc)}
 .comm small i{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 6px var(--red);animation:bl 1.1s infinite}
 .ct{margin:3px 0 0;font-size:14px;line-height:1.4;color:var(--ink);min-height:40px}
 
-/* scenes */
-.hl{animation:hlp 1.2s ease-in-out infinite alternate}@keyframes hlp{from{opacity:.5}to{opacity:1}}
-.beam{animation:bm 2.2s ease-in-out infinite alternate}@keyframes bm{from{transform:translateX(0)}to{transform:translateX(110px)}}
-.hgt{font:700 16px "JetBrains Mono",monospace;fill:#C6F432;text-anchor:middle}
-#st1.won .hgt{fill:#3DDC84}#st1.won .hgb{stroke:#3DDC84}
-.lz{stroke:#FF2E3A;stroke-width:2;stroke-linecap:round;filter:drop-shadow(0 0 3px #FF2E3A);animation:fl 1.6s ease-in-out infinite;transition:opacity .25s}
-.lz.off{opacity:0!important;animation:none}
-.dl{fill:#FF3B47;transition:fill .3s 1.2s}.won .dl{fill:#3DDC84}
-.dr{transition:transform .8s 1.3s}.won .dr{transform:translateY(-70px)}
-#wv{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.tor{font:400 50px "Bebas Neue",sans-serif;fill:#3DDC84;text-anchor:middle;letter-spacing:8px;opacity:0;transition:opacity .5s .3s}.won .tor{opacity:.95}
-.ring{fill:none;stroke:#C6F432;stroke-width:1.2;transform-origin:center;transform-box:fill-box;animation:pu 2s ease-out infinite}
+/* Spiel 1: Datenstrom */
+#b1,#b2,#b3,#b4,#cipher,#del,#wheels{display:none}
+.code input{pointer-events:none}
+.rain{position:relative;height:280px;margin-top:14px;border-radius:14px;overflow:hidden;background:#02050A;border:1px solid var(--line2);touch-action:manipulation}
+.rain canvas{position:absolute;inset:0;width:100%;height:100%}
+.orb{position:absolute;left:0;top:0;width:58px;height:58px;min-height:0;padding:0;border-radius:50%;font:700 25px "JetBrains Mono";color:var(--acc);background:radial-gradient(circle at 35% 30%,rgba(198,244,50,.38),rgba(10,20,36,.92) 70%);border:1.5px solid rgba(198,244,50,.65);box-shadow:0 0 18px rgba(198,244,50,.35),inset 0 0 12px rgba(198,244,50,.2);text-shadow:0 0 10px rgba(198,244,50,.7);will-change:transform;transition:none}
+.orb:active{transform:none}
+.orb.gone{transition:transform .4s,opacity .4s;opacity:0;pointer-events:none}
+.orb.no{border-color:var(--red);color:var(--red);box-shadow:0 0 18px rgba(255,59,71,.5)}
 
-/* vault loot */
+/* Spiel 2: Laserraum */
+.lroom svg{display:block;width:100%;height:auto}
+.lzb{stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 0 4px currentColor);animation:fl 1.6s ease-in-out infinite;transition:opacity .3s}
+.lzb.off{opacity:0!important;animation:none}
+.alarm .alm{animation:alm .6s}@keyframes alm{0%,100%{opacity:0}30%{opacity:.4}}
+.bl{fill:#FF3B47;transition:fill .3s}.bdoor{transition:stroke .3s}
+.clear .bl{fill:#3DDC84}.clear .bdoor{stroke:#3DDC84}
+.fuses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:14px}
+.fuse{display:flex;flex-direction:column;align-items:center;gap:7px;min-height:92px;padding:12px 4px 8px;border-radius:14px;background:linear-gradient(180deg,#18263F,#0F1A2D);border:1px solid var(--line2);box-shadow:0 5px 0 #070C16,inset 0 1px 0 rgba(255,255,255,.08)}
+.fuse i{width:28px;height:40px;border-radius:8px;background:var(--c);box-shadow:0 0 18px var(--c),inset 0 -5px 0 rgba(0,0,0,.3),inset 0 3px 0 rgba(255,255,255,.35);transition:all .3s}
+.fuse span{font-size:13px;font-weight:600}
+.fuse:active{transform:translateY(4px);box-shadow:0 1px 0 #070C16}
+.fuse.off{opacity:.5}.fuse.off i{background:#26354D;box-shadow:inset 0 -5px 0 rgba(0,0,0,.3)}
+
+/* Spiel 3: Drehscheibe */
+.slot button{pointer-events:none}
+.wvs{display:block;width:100%;height:auto;margin-top:12px;border-radius:10px;background:#02060C;border:1px solid var(--line)}
+#wv{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dial{position:relative;width:min(290px,100%);margin:14px auto 0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;filter:drop-shadow(0 18px 24px rgba(0,0,0,.7))}
+.dial svg{display:block;width:100%;height:auto}
+#dring{transform-origin:150px 150px;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.dial.drag #dring{transition:none}
+.dn{font:700 15px "JetBrains Mono",monospace;fill:#EEF2F7;text-anchor:middle}
+.dl2{font:700 13px "JetBrains Mono",monospace;fill:#8FA1BA;text-anchor:middle}
+.dbig{font:400 66px "Bebas Neue",sans-serif;fill:#C6F432;text-anchor:middle}
+.dsm{font:500 10px "JetBrains Mono",monospace;fill:#8FA1BA;letter-spacing:3px;text-anchor:middle}
+.drow{display:grid;grid-template-columns:58px minmax(0,1fr) 58px;gap:8px;align-items:center;margin-top:12px}
+.drow .cta{margin-top:0}.drow .ghost{min-height:54px;padding:0;font-size:20px;color:var(--ink)}
+
+/* Spiel 4: Tastenfeld */
+.vault{width:min(190px,54vw)}
+.lcd{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px;padding:8px;border-radius:12px;background:#02050A;box-shadow:inset 0 6px 12px rgba(0,0,0,.8),0 0 0 1px #24354F}
+.lcd b{width:38px;text-align:center;font:700 38px "JetBrains Mono";color:rgba(198,244,50,.22)}
+.lcd b.f{color:var(--acc);text-shadow:0 0 14px rgba(198,244,50,.6)}
+.lcd i{font:700 30px "JetBrains Mono";color:var(--mute);font-style:normal}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.keys button{min-height:54px;padding:0;font:700 22px "JetBrains Mono";background:linear-gradient(180deg,#1B2A45,#0F1A2D);border:1px solid var(--line2);box-shadow:0 4px 0 #070C16,inset 0 1px 0 rgba(255,255,255,.08)}
+.keys button:active{transform:translateY(3px);box-shadow:0 1px 0 #070C16}
+.keys button.fn{color:var(--org)}
 .loot{position:absolute;inset:8% 14%;display:grid;place-items:center;opacity:0;transform:scale(.5);transition:opacity .6s .5s,transform .8s .5s cubic-bezier(.2,1.4,.4,1)}
 .loot svg{width:74%;height:auto;filter:drop-shadow(0 0 22px rgba(255,210,63,.6))}
 .loot .rays{transform-origin:60px 60px;animation:rot 8s linear infinite}
 .vwrap.open .loot{opacity:1;transform:none}
 
-/* finale */
+/* Bonus: Elfmeter */
+.pitch{margin-top:14px;border-radius:18px;overflow:hidden;border:1px solid var(--line2);cursor:pointer;touch-action:manipulation;box-shadow:0 30px 60px -24px rgba(0,0,0,.9)}
+.pitch svg{display:block;width:100%;height:auto}
+#kp{transition:transform .5s cubic-bezier(.2,.8,.3,1);transform-box:fill-box;transform-origin:center bottom}
+.kpi{animation:sway 1.3s ease-in-out infinite alternate}@keyframes sway{from{transform:translateX(-34px)}to{transform:translateX(34px)}}
+.shot .kpi{animation-play-state:paused}
+#ball{transform-box:fill-box;transform-origin:center;transition:transform .55s cubic-bezier(.2,.7,.3,1)}
+.goal .goalg{animation:nsh .5s}@keyframes nsh{25%{transform:translate(3px,-2px)}50%{transform:translate(-3px,1px)}75%{transform:translate(2px,0)}}
+.gtx{font:400 84px "Bebas Neue",sans-serif;fill:#C6F432;text-anchor:middle;opacity:0;transform-box:fill-box;transform-origin:center;paint-order:stroke;stroke:#071009;stroke-width:6px}
+.goal .gtx{opacity:1;animation:stp .5s cubic-bezier(.2,1.6,.4,1) both}
+.aim{animation:hlp 1s ease-in-out infinite alternate}@keyframes hlp{from{opacity:.25}to{opacity:.8}}
+.shot .aim{display:none}
+
+/* Finale */
 .stars{display:flex;justify-content:center;gap:10px;margin-top:14px}
 .stars svg{fill:rgba(130,160,200,.18)}
 .stars svg.on{fill:#FFD23F;filter:drop-shadow(0 0 12px rgba(255,210,63,.7));animation:stp .6s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes stp{from{opacity:0;transform:scale(0) rotate(-40deg)}}
-.idcn{font:500 10px "JetBrains Mono";letter-spacing:2px;color:var(--acc);margin-top:4px}
 .idc{transition:transform .2s}
+.slot button{aspect-ratio:3/2}
 
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
@@ -353,16 +369,6 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--acc);box-shadow:0
 </div>
 </section>
 
-<!-- AVATAR -->
-<section class="app hide" id="av">
-<div class="eyebrow" style="color:var(--acc)">// Ausrüstungskammer</div>
-<h2 style="font-size:46px;margin-top:6px">Dein Agent</h2>
-<div class="avbox"><div class="plat"></div><div id="avbig"></div></div>
-<div class="cnrow"><div><small>DEIN CODENAME</small><b id="cnv">—</b></div><button class="ghost" id="dice">Neu würfeln</button></div>
-<div id="opts"></div>
-<button class="cta" id="bav">Einsatz starten</button>
-</section>
-
 <!-- BOOT -->
 <section id="boot" class="hide">
 <div class="eyebrow" style="color:var(--acc)">// Zentrale J13</div>
@@ -374,37 +380,37 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--acc);box-shadow:0
 <!-- GAME -->
 <main class="app hide" id="game">
 <div class="hud"><span class="agent"><span class="av" id="avi">A</span><span>AGENT <b id="who">—</b></span></span><span style="display:flex;gap:8px;align-items:center"><button class="tipbtn" id="tip">TIPP</button><span class="time" id="clock">00:00</span></span></div>
-<div class="nodes" id="nodes"><div class="fill" id="nfill" style="width:0"></div><div class="nd"><b>1</b>Code</div><div class="nd"><b>2</b>Kabel</div><div class="nd"><b>3</b>Funk</div><div class="nd"><b>4</b>Tresor</div></div>
+<div class="nodes" id="nodes"><div class="fill" id="nfill" style="width:0"></div><div class="nd"><b>1</b>Code</div><div class="nd"><b>2</b>Laser</div><div class="nd"><b>3</b>Funk</div><div class="nd"><b>4</b>Tresor</div></div>
 
 <div id="l1" class="lv hide">
-<div class="lhead"><span class="lnum" aria-hidden="true">01</span><div class="eyebrow">Prüfung 1 von 4</div><h2>Das Geheimwort</h2><p>Im Brief deiner Einladung sind fünf Buchstaben farbig markiert. Lies sie der Reihe nach und gib das Wort ein.</p></div>
+<div class="lhead"><span class="lnum" aria-hidden="true">01</span><div class="eyebrow">Prüfung 1 von 4</div><h2>Das Geheimwort</h2><p>Im Brief deiner Einladung sind fünf Buchstaben farbig markiert. Fang sie in der richtigen Reihenfolge aus dem Datenstrom.</p></div>
 <div class="stage" id="st1"></div>
 <div class="cmap" data-spot="L"></div>
-<div class="dev"><div class="devbar"><span class="dots"><i></i><i></i><i></i></span><span>DECODER · V1.3</span><span>●</span></div>
-<div class="devbody"><label>Geheimwort</label><div class="code" id="code"></div><button class="cta" id="b1">Code prüfen</button><div class="msg" id="m1"></div></div></div>
+<div class="dev"><div class="devbar"><span class="dots"><i></i><i></i><i></i></span><span>DATENSTROM · LIVE</span><span>●</span></div>
+<div class="devbody"><label>Geheimwort</label><div class="code" id="code"></div><div class="rain" id="rain"><canvas id="rainc" aria-hidden="true"></canvas></div><button class="cta" id="b1">Code prüfen</button><div class="msg" id="m1"></div></div></div>
 </div>
 
 <div id="l2" class="lv hide">
-<div class="lhead"><span class="lnum" aria-hidden="true">02</span><div class="eyebrow">Prüfung 2 von 4</div><h2>Laser abschalten</h2><p>Jede Buchse zeigt eine kleine Rechnung, das Ergebnis ist ihre Nummer. Stecke die Kabel nach dem Funkcode: erst Kabel antippen, dann Buchse.</p></div>
+<div class="lhead"><span class="lnum" aria-hidden="true">02</span><div class="eyebrow">Prüfung 2 von 4</div><h2>Laser abschalten</h2><p>Vier Sicherungen halten das Lasergitter am Laufen. Der Funkcode auf deiner Karte verrät die Reihenfolge: Schalte sie von 1 bis 4 ab.</p></div>
 <div class="stage" id="st2"></div>
 <div class="cmap" data-spot="B"></div>
 <div class="dev"><div class="devbar"><span class="dots"><i></i><i></i><i></i></span><span>SICHERUNG · LASERGITTER</span><span id="lz" style="color:var(--red)">● AKTIV</span></div>
-<div class="board" id="board"><svg id="cables" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>
-<div class="power"><span>STROM</span><span class="m"><i id="pw"></i></span><span id="pwt">0/4</span></div></div>
+<div class="lroom" id="lroom"></div><div class="fuses" id="fuses"></div><div class="hide"><div class="board" id="board"><svg id="cables" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
+<div class="power"><span>LASER AUS</span><span class="m"><i id="pw"></i></span><span id="pwt">0/4</span></div></div>
 <button class="cta" id="b2" disabled>Strom einschalten</button>
 <div class="msg" id="m2"></div>
 </div>
 
 <div id="l3" class="lv hide">
-<div class="lhead"><span class="lnum" aria-hidden="true">03</span><div class="eyebrow">Prüfung 3 von 4</div><h2>Der Funkspruch</h2><p>Auf deiner Karte steht ein abgefangener Funkspruch aus drei Zahlen. Jede Zahl ist ein Buchstabe. Tippe in der Codetabelle auf die passenden Buchstaben.</p></div>
+<div class="lhead"><span class="lnum" aria-hidden="true">03</span><div class="eyebrow">Prüfung 3 von 4</div><h2>Der Funkspruch</h2><p>Auf deiner Karte steht ein abgefangener Funkspruch aus drei Zahlen. Dreh die Scheibe nacheinander auf jede Zahl und raste sie ein.</p></div>
 <div class="stage" id="st3"></div>
 <div class="cmap" data-spot="R"></div>
 <div class="dev"><div class="devbar"><span class="dots"><i></i><i></i><i></i></span><span>FUNKDECODER · A=1</span><span>●</span></div>
-<div class="devbody"><div class="slots" id="slots"></div><div class="cipher" id="cipher"></div><button class="ghost del" id="del">Letzten Buchstaben löschen</button><button class="cta" id="b3">Funkspruch prüfen</button><div class="msg" id="m3"></div></div></div>
+<div class="devbody"><div class="slots" id="slots"></div><svg class="wvs" viewBox="0 0 204 40" aria-hidden="true"><path id="wv" d="M0 20H204" stroke="#FF3B47"></path></svg><div class="dial" id="dial"></div><div class="drow"><button class="ghost" id="dprev" aria-label="Eine Zahl zurück">◀</button><button class="cta" id="dlock">Einrasten</button><button class="ghost" id="dnext" aria-label="Eine Zahl weiter">▶</button></div><div class="cipher" id="cipher"></div><button class="ghost del" id="del">Letzten Buchstaben löschen</button><button class="cta" id="b3">Funkspruch prüfen</button><div class="msg" id="m3"></div></div></div>
 </div>
 
 <div id="l4" class="lv hide">
-<div class="lhead"><span class="lnum" aria-hidden="true">04</span><div class="eyebrow">Prüfung 4 von 4</div><h2>Der Tresor</h2><p>Der Tresorcode hat vier Ziffern und ist in der <b style="color:var(--ink)">Aktennummer</b> deiner Karte versteckt.</p></div>
+<div class="lhead"><span class="lnum" aria-hidden="true">04</span><div class="eyebrow">Prüfung 4 von 4</div><h2>Der Tresor</h2><p>Der Tresorcode hat vier Ziffern und ist in der <b style="color:var(--ink)">Aktennummer</b> deiner Karte versteckt. Tippe ihn ins Tastenfeld.</p></div>
 <div class="stage" id="st4"></div>
 <div class="cmap" data-spot="T"></div>
 <div class="dev"><div class="devbar"><span class="dots"><i></i><i></i><i></i></span><span>TRESOR · KLASSE 13</span><span id="vs" style="color:var(--red)">● GESPERRT</span></div>
@@ -418,12 +424,22 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--acc);box-shadow:0
 <g stroke="#8FA3C6" stroke-width="7" stroke-linecap="round"><line x1="130" y1="82" x2="130" y2="178"></line><line x1="82" y1="130" x2="178" y2="130"></line><line x1="96" y1="96" x2="164" y2="164"></line><line x1="164" y1="96" x2="96" y2="164"></line></g>
 <circle cx="130" cy="130" r="18" fill="#C6F432" opacity=".9"></circle><circle cx="130" cy="130" r="10" fill="#0A111E"></circle></g>
 </svg></div></div>
-<div class="wheels" id="wheels"></div>
+<div class="wheels" id="wheels"></div><div class="lcd" id="lcd" aria-live="polite"></div><div class="keys" id="keys"></div>
 <div class="led" id="led"><i></i><i></i><i></i></div>
 <button class="cta" id="b4">Tresor öffnen</button><div class="msg" id="m4"></div>
 </div></div>
 </div>
 </main>
+
+<!-- BONUS -->
+<section class="app hide" id="pk">
+<div class="eyebrow" style="color:var(--acc)">// Bonus-Einsatz</div>
+<h2 style="font-size:46px;margin-top:6px">Das Siegtor</h2>
+<div class="stage" id="st6"></div>
+<div class="pitch" id="pitch"></div>
+<div class="msg good" id="m6">Tippe ins Tor, um zu schießen!</div>
+<button class="ghost" id="bshoot" style="width:100%;margin-top:10px">Schuss!</button>
+</section>
 
 <!-- RSVP -->
 <section class="app hide" id="s5">
@@ -452,7 +468,7 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--acc);box-shadow:0
 <div class="idtop"><span>AGENTUR J13 · AGENTENAUSWEIS</span><span style="color:var(--acc)">● GÜLTIG</span></div>
 <div class="idrow">
 <div class="idph"><svg width="70" height="84" viewBox="0 0 70 84" aria-hidden="true"><circle cx="35" cy="30" r="15" fill="#2C4268"></circle><path d="M6 84c2-18 14-28 29-28s27 10 29 28z" fill="#2C4268"></path><rect x="20" y="25" width="30" height="8" rx="3" fill="#0A111E"></rect></svg></div>
-<div><div class="idn" id="idn">—</div><div class="idcn" id="idcn"></div>
+<div><div class="idn" id="idn">—</div>
 <div class="idk"><div><small>RANG</small><b id="rank" style="color:var(--acc)">—</b></div><div><small>ZEIT</small><b id="final">00:00</b></div><div><small>FEHLER</small><b id="fails">0</b></div><div><small>TIPPS</small><b id="hints">0</b></div></div></div>
 </div>
 <div class="idbot"><svg width="140" height="26" viewBox="0 0 140 26" aria-hidden="true"><g fill="#8FA1BA"><rect x="0" width="2" height="26"></rect><rect x="4" width="1" height="26"></rect><rect x="8" width="1" height="26"></rect><rect x="12" width="1" height="26"></rect><rect x="15" width="1" height="26"></rect><rect x="18" width="1" height="26"></rect><rect x="22" width="1" height="26"></rect><rect x="26" width="2" height="26"></rect><rect x="30" width="3" height="26"></rect><rect x="35" width="1" height="26"></rect><rect x="38" width="1" height="26"></rect><rect x="41" width="2" height="26"></rect><rect x="45" width="3" height="26"></rect><rect x="50" width="2" height="26"></rect><rect x="54" width="1" height="26"></rect><rect x="57" width="3" height="26"></rect><rect x="63" width="2" height="26"></rect><rect x="67" width="2" height="26"></rect><rect x="72" width="1" height="26"></rect><rect x="75" width="2" height="26"></rect><rect x="80" width="3" height="26"></rect><rect x="86" width="1" height="26"></rect><rect x="89" width="3" height="26"></rect><rect x="95" width="1" height="26"></rect><rect x="98" width="1" height="26"></rect><rect x="101" width="2" height="26"></rect><rect x="105" width="2" height="26"></rect><rect x="109" width="2" height="26"></rect><rect x="114" width="2" height="26"></rect><rect x="118" width="1" height="26"></rect><rect x="122" width="3" height="26"></rect><rect x="128" width="1" height="26"></rect><rect x="132" width="1" height="26"></rect><rect x="135" width="2" height="26"></rect></g></svg><div class="seal">J13</div></div>
@@ -487,7 +503,7 @@ const sfx={tap:()=>tone(1100,.035,'square',.025),ok:()=>{tone(660,.1);setTimeout
 const shake=el=>{el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')};
 const say=(id,t,good)=>{$(id).className='msg '+(good?'good':'bad');$(id).textContent=t};
 const enter=el=>{el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter')};
-const show=id=>{['title','av','boot','game','s5','s6'].forEach(s=>$(s).classList.toggle('hide',s!==id));enter($(id));window.scrollTo(0,0);v2show(id)};
+const show=id=>{['title','boot','game','pk','s5','s6'].forEach(s=>$(s).classList.toggle('hide',s!==id));enter($(id));window.scrollTo(0,0);v3show(id)};
 
 /* card location mini map */
 const SPOT={L:['Innen links · im Brief',2,.5,.45],R:['Innen rechts · im Einsatzplan',3,.5,.78],B:['Rückseite · Funkcode',0,.5,.5],T:['Rückseite · ganz oben',0,.5,.12]};
@@ -497,7 +513,7 @@ document.querySelectorAll('.cmap').forEach(m=>{const [txt,p,x,y]=SPOT[m.dataset.
 
 const level=n=>{cur=n;closeTip();for(let i=1;i<=4;i++)$('l'+i).classList.toggle('hide',i!==n);
   document.querySelectorAll('.nd').forEach((s,i)=>{s.classList.toggle('done',i<n-1);s.classList.toggle('on',i===n-1)});
-  $('nfill').style.width=`calc(${(n-1)/3} * (100% - 28px))`;enter($('l'+n));window.scrollTo(0,0);if(n===2)draw();v2level(n)};
+  $('nfill').style.width=`calc(${(n-1)/3} * (100% - 28px))`;enter($('l'+n));window.scrollTo(0,0);if(n===2)draw();v3level(n)};
 const stamp=(t,s,then)=>{closeTip();$('ovt').textContent=t;$('ovs').textContent=s;$('ov').classList.remove('hide');const st=$('ov').querySelector('.stamp');st.style.animation='none';void st.offsetWidth;st.style.animation='';sfx.ok();buzz(90);setTimeout(()=>{$('ov').classList.add('hide');then()},1250)};
 
 /* splash + sound */
@@ -507,8 +523,8 @@ $('snd').addEventListener('click',()=>{sound=!sound;$('wave').style.display=soun
 /* tips */
 const TIPS={
  1:['Innen links im Brief sind fünf Buchstaben orange und fett gedruckt.','Lies sie der Reihe nach: Das Wort hat mit roten Strahlen zu tun.'],
- 2:['Rechne jede Buchse aus: 2+2 = 4, 1+2 = 3, 5−4 = 1, 6÷3 = 2.','Der Funkcode steht auf der Rückseite: Unter jedem Farbpunkt steht die Nummer seiner Buchse.'],
- 3:['Der Funkspruch steht innen rechts im Einsatzplan. Zahl 20 ist der Buchstabe T.','Das Wort hat drei Buchstaben und ist beim Fußball das Ziel.'],
+ 2:['Der Funkcode steht auf der Rückseite: Unter jedem Farbpunkt steht eine Zahl von 1 bis 4.','Die Zahl ist die Reihenfolge. Fang mit der Farbe an, unter der die 1 steht.'],
+ 3:['Der Funkspruch steht innen rechts im Einsatzplan. Dreh die Scheibe zuerst auf die 20.','Das Wort hat drei Buchstaben und ist beim Fußball das Ziel.'],
  4:['Oben auf der Rückseite steht „Akte“ mit einer Nummer.','Lass den Schrägstrich weg: Die vier Ziffern sind der Code.']};
 const used={};
 const closeTip=()=>{const t=document.querySelector('.toast');if(t)t.remove()};
@@ -523,7 +539,7 @@ const startHold=e=>{e.preventDefault();if(hold)return;name=$('name').value.trim(
   if(name.length<2){say('m0','Bitte zuerst deinen Namen eingeben.',false);shake($('name'));sfx.bad();$('name').focus();return}
   $('m0').textContent='';ctx();$('scan').classList.add('hold');hs=performance.now();cancelAnimationFrame(hold);
   const step=t=>{const p=Math.min(1,(t-hs)/1100);ring.setAttribute('stroke-dashoffset',151*(1-p));
-    if(p>=1){hold=null;$('scan').classList.remove('hold');sfx.ok();buzz(120);openAv();return}hold=requestAnimationFrame(step)};
+    if(p>=1){hold=null;$('scan').classList.remove('hold');sfx.ok();buzz(120);boot();return}hold=requestAnimationFrame(step)};
   hold=requestAnimationFrame(step);tone(420,.9,'sine',.03,900)};
 $('scan').addEventListener('click',startHold);
 $('name').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('scan').focus()}});
@@ -534,7 +550,7 @@ const boot=()=>{show('boot');const first=name.split(' ')[0].toUpperCase();
   let li=0,txt='';const term=$('term');
   const next=()=>{if(li>=L.length)return;txt+=L[li]+'\n';term.textContent=txt;tone(900+li*80,.04,'square',.02);li++;$('pb').style.width=(li/L.length*100)+'%';$('pp').textContent=Math.round(li/L.length*100)+' %';if(li<L.length)setTimeout(next,330);else setTimeout(startGame,600)};
   setTimeout(next,250)};
-const startGame=()=>{$('who').textContent=name.split(' ')[0].toUpperCase();v2start();t0=Date.now();tick=setInterval(()=>{$('clock').textContent=fmt(Date.now()-t0)},250);sfx.whoosh();show('game');level(1);setTimeout(()=>boxes[0].focus(),400)};
+const startGame=()=>{$('who').textContent=name.split(' ')[0].toUpperCase();$('avi').textContent=name.trim()[0].toUpperCase();t0=Date.now();tick=setInterval(()=>{$('clock').textContent=fmt(Date.now()-t0)},250);sfx.whoosh();show('game');level(1);setTimeout(()=>boxes[0].focus(),400)};
 
 /* 1: code boxes */
 $('code').style.gridTemplateColumns=`repeat(${WORD.length},minmax(0,1fr))`;
@@ -546,7 +562,7 @@ boxes.forEach((b,i)=>{
   b.addEventListener('paste',e=>{e.preventDefault();const t=(e.clipboardData.getData('text')||'').toUpperCase().replace(/[^A-Z]/g,'');[...t].slice(0,boxes.length).forEach((c,j)=>{boxes[j].value=c});boxes[Math.min(t.length,boxes.length-1)].focus()});
 });
 $('b1').addEventListener('click',()=>{const v=boxes.map(b=>b.value).join('');
-  if(v===WORD){boxes.forEach((b,i)=>setTimeout(()=>b.classList.add('ok'),i*70));say('m1','',true);v2win(1);setTimeout(()=>stamp('ZUGANG GEWÄHRT','PRÜFUNG 1 BESTANDEN',()=>level(2)),1300)}
+  if(v===WORD){boxes.forEach((b,i)=>setTimeout(()=>b.classList.add('ok'),i*70));say('m1','',true);setTimeout(()=>stamp('ZUGANG GEWÄHRT','PRÜFUNG 1 BESTANDEN',()=>level(2)),450)}
   else{fails++;sfx.bad();shake($('code'));say('m1',v.length<WORD.length?'Es fehlen noch Buchstaben.':'Falsches Geheimwort. Schau dir die markierten Buchstaben genau an.',false)}});
 
 /* 2: wires */
@@ -565,7 +581,7 @@ $('board').addEventListener('click',e=>{const p=e.target.closest('.plug'),s=e.ta
   else if(s&&sel){const n=+s.dataset.s;for(const k in conn)if(conn[k]===n)delete conn[k];conn[sel]=n;sel=null;tone(1400,.05,'square',.03)}
   document.querySelectorAll('.sock').forEach(x=>x.classList.remove('good'));draw()});
 $('b2').addEventListener('click',()=>{const wrong=Object.keys(conn).filter(k=>conn[k]!==WIRES[k]);
-  if(!wrong.length){document.querySelectorAll('.sock').forEach((x,i)=>setTimeout(()=>x.classList.add('good'),i*90));$('lz').textContent='● AUS';$('lz').style.color='var(--ok)';say('m2','',true);v2win(2);setTimeout(()=>stamp('LASER AUS','PRÜFUNG 2 BESTANDEN',()=>level(3)),3000);return}
+  if(!wrong.length){document.querySelectorAll('.sock').forEach((x,i)=>setTimeout(()=>x.classList.add('good'),i*90));$('lz').textContent='● AUS';$('lz').style.color='var(--ok)';say('m2','',true);setTimeout(()=>stamp('LASER AUS','PRÜFUNG 2 BESTANDEN',()=>level(3)),1300);return}
   fails++;sfx.bad();shake($('board'));say('m2',(wrong.length===1?'1 Kabel steckt':wrong.length+' Kabel stecken')+' falsch. Kurzschluss! Die falschen wurden gezogen.',false);wrong.forEach(k=>delete conn[k]);draw()});
 
 /* 3: radio decoder */
@@ -576,7 +592,7 @@ const paint=()=>{document.querySelectorAll('.slot button').forEach((b,i)=>{b.tex
 $('slots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;act=+b.dataset.i;sfx.tap();paint()});
 $('cipher').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dec[act]=b.dataset.k;b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),250);act=Math.min(2,act+(dec[act]?1:0));const f=dec.findIndex(x=>!x);if(f>=0)act=f;tone(1200,.04,'square',.025);paint()});
 $('del').addEventListener('click',()=>{let i=dec.map(Boolean).lastIndexOf(true);if(i>=0){dec[i]='';act=i;sfx.tap();paint()}});
-$('b3').addEventListener('click',()=>{const v=dec.join('');if(v===RADIO){document.querySelectorAll('.slot button').forEach(b=>b.classList.add('ok'));say('m3','',true);v2win(3);setTimeout(()=>stamp('FUNK ENTSCHLÜSSELT','PRÜFUNG 3 BESTANDEN',()=>level(4)),1600)}
+$('b3').addEventListener('click',()=>{const v=dec.join('');if(v===RADIO){document.querySelectorAll('.slot button').forEach(b=>b.classList.add('ok'));say('m3','',true);setTimeout(()=>stamp('FUNK ENTSCHLÜSSELT','PRÜFUNG 3 BESTANDEN',()=>level(4)),450)}
   else{fails++;sfx.bad();shake($('slots'));say('m3',v.length<3?'Es fehlen noch Buchstaben.':'Das ist nicht der Funkspruch. Prüf jede Zahl noch einmal.',false)}});
 
 /* 4: vault */
@@ -586,23 +602,23 @@ let rot=0;
 $('wheels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,d=+b.dataset.d;dg[i]=(dg[i]+d+10)%10;rot+=d*36;$('vspin').style.transform=`rotate(${rot}deg)`;const sp=$('g'+i);
   sp.style.transition='none';sp.style.transform=`translateY(${d>0?40:-40}%)`;sp.style.opacity=0;sp.textContent=dg[i];void sp.offsetWidth;sp.style.transition='';sp.style.transform='';sp.style.opacity=1;tone(1500,.03,'square',.025)});
 $('b4').addEventListener('click',()=>{if(dg.join('')===SAFE){clearInterval(tick);const ms=Date.now()-t0;$('t5').textContent=fmt(ms);$('final').textContent=fmt(ms);
-    $('led').classList.add('ok');$('b4').disabled=true;$('st4').classList.add('won');$('vs').textContent='● OFFEN';$('vs').style.color='var(--ok)';rot+=540;$('vspin').style.transform=`rotate(${rot}deg)`;tone(220,.08,'square',.06);setTimeout(()=>tone(330,.08,'square',.06),90);
+    $('led').classList.add('ok');$('vs').textContent='● OFFEN';$('vs').style.color='var(--ok)';rot+=540;$('vspin').style.transform=`rotate(${rot}deg)`;tone(220,.08,'square',.06);setTimeout(()=>tone(330,.08,'square',.06),90);
     setTimeout(()=>{$('vault').classList.add('open');$('vwrap').classList.add('open');sfx.win();buzz([100,50,200])},550);
-    setTimeout(()=>stamp('TRESOR OFFEN','ALLE PRÜFUNGEN BESTANDEN',()=>show('s5')),2900)}
+    setTimeout(()=>stamp('TRESOR OFFEN','ALLE PRÜFUNGEN BESTANDEN',()=>show('pk')),2900)}
   else{fails++;sfx.bad();shake($('vault'));say('m4','Falscher Code. Schau dir die Aktennummer auf der Rückseite genau an.',false)}});
 
 /* rsvp */
 let rs=null;
 const pick=v=>{rs=v;$('yes').classList.toggle('on',v===true);$('no').classList.toggle('on',v===false);$('telf').style.opacity=v===false?.5:1;sfx.tap()};
 $('yes').addEventListener('click',()=>pick(true));$('no').addEventListener('click',()=>pick(false));
-const finish=()=>{const first=name.split(' ')[0];$('fails').textContent=fails;$('hints').textContent=hints;const sc=fails+hints;$('rank').textContent=sc===0?'ELITE':sc<4?'PROFI':'AGENT';$('idn').textContent=name.toUpperCase();v2final();
+const finish=()=>{const first=name.split(' ')[0];$('fails').textContent=fails;$('hints').textContent=hints;const sc=fails+hints;$('rank').textContent=sc===0?'ELITE':sc<4?'PROFI':'AGENT';$('idn').textContent=name.toUpperCase();v3final();
   $('h6').textContent=rs?'Willkommen im Team, '+first+'!':'Danke, '+first+'!';$('e6').textContent=rs?'// Mission bestätigt':'// Absage registriert';
   $('p6').textContent=rs?'Deine Anmeldung ist bei der Einsatzleitung angekommen. Hier ist dein Agentenausweis. Wir sehen uns zur Mission!':'Schade, dass du nicht kannst. Die Einsatzleitung weiß Bescheid. Deinen Agentenausweis bekommst du trotzdem.';
   sfx.win();show('s6');if(rs)confetti()};
 $('b5').addEventListener('click',async()=>{
   if(rs===null){sfx.bad();return say('m5','Sag uns bitte, ob du dabei bist.',false)}
   if(rs&&$('tel').value.trim().length<6){sfx.bad();shake($('tel'));return say('m5','Bitte gib eine Telefonnummer deiner Eltern an.',false)}
-  const data={[FORM.name]:name,[FORM.rsvp]:rs?'Ja':'Nein',[FORM.tel]:$('tel').value.trim(),[FORM.note]:$('note').value.trim(),[FORM.time]:$('t5').textContent+' (Fehler '+fails+', Tipps '+hints+') · Agent '+cn};
+  const data={[FORM.name]:name,[FORM.rsvp]:rs?'Ja':'Nein',[FORM.tel]:$('tel').value.trim(),[FORM.note]:$('note').value.trim(),[FORM.time]:$('t5').textContent+' (Fehler '+fails+', Tipps '+hints+')'};
   if(!FORM.id){say('m5','Testmodus: Das Anmeldeformular ist noch nicht verbunden.',false);setTimeout(finish,1200);return}
   const b=$('b5');b.disabled=true;b.innerHTML='<span class="spin"></span>';const body=new URLSearchParams(data);
   try{await fetch('https://docs.google.com/forms/d/e/'+FORM.id+'/formResponse',{method:'POST',mode:'no-cors',body});finish()}
@@ -614,79 +630,104 @@ const confetti=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
   const cols=['#C6F432','#FF3B47','#EEF2F7','#FF8A3D','#4FD1FF'];const P=Array.from({length:160},()=>({x:W/2,y:H*.35,vx:(Math.random()-.5)*26,vy:-Math.random()*26-6,r:Math.random()*6+4,c:cols[Math.random()*5|0],a:Math.random()*6,va:(Math.random()-.5)*.4}));
   let f=0;const run=()=>{x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.7;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-f/170);x.fillRect(-p.r,-p.r/3,p.r*2,p.r/1.5);x.restore()});if(++f<180)requestAnimationFrame(run);else x.clearRect(0,0,W,H)};run()};
 
-/* ================= V2: Avatar, Szenen, Funk ================= */
-const SK=['#FFD9B8','#F2BE94','#D99A6C','#A86B42','#6E4428'],HC=['#1B1B1F','#5A3A22','#B9772E','#E8C56A','#D8432F'],JC=['#2A3650','#C6F432','#FF3B47','#3B82F6','#FF8A3D'],HS=['Kurz','Stachel','Lang','Locken'],EX=['Ohne','Brille','Headset','Kappe'];
-const CN=['Falke','Kobra','Blitz','Phantom','Tiger','Wolf','Komet','Viper','Panther','Schatten','Rakete','Adler','Joker','Turbo','Ninja','Puma'];
-let A={s:1,h:0,hc:1,j:0,x:0},cn='';
-const avatar=w=>{const s=SK[A.s],h=HC[A.hc],j=JC[A.j],st=A.j===1?'#0A111E':'#C6F432',cap=A.j===0?'#C6F432':j,top='c-3-10-8-17-13-19-8 4-20 4-28 0-5 2-10 9-13 19z';
-  const hair=[`<path d="M33 60c-3-24 10-34 27-34s30 10 27 34${top}" fill="${h}"/>`,
-    `<path d="M32 62l1-22 8 6 2-16 9 9 5-17 7 15 9-11 3 15 9-7 3 28${top}" fill="${h}"/>`,
-    `<path d="M33 60c-3-24 10-34 27-34s30 10 27 34${top}" fill="${h}"/>`,
-    [[38,44],[48,34],[60,30],[72,34],[82,44],[34,56],[86,56],[54,42],[66,42]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="10" fill="${h}"/>`).join('')][A.h];
-  const back=A.h===2?`<path d="M30 104c-8-46 6-78 30-78s38 32 30 78c-6 4-14 4-18 0H48c-4 4-12 4-18 0z" fill="${h}"/>`:'';
-  const ex=['',
-    `<rect x="39" y="59" width="19" height="13" rx="5" fill="#0A111E"/><rect x="62" y="59" width="19" height="13" rx="5" fill="#0A111E"/><path d="M58 64h4M39 64l-6-2M81 64l6-2" stroke="#0A111E" stroke-width="2.5"/><path d="M43 63h6M66 63h6" stroke="#C6F432" stroke-width="1.5" stroke-linecap="round"/>`,
-    `<path d="M32 64c0-40 56-40 56 0" fill="none" stroke="#0A111E" stroke-width="5"/><rect x="26" y="58" width="11" height="18" rx="5" fill="#0A111E"/><rect x="83" y="58" width="11" height="18" rx="5" fill="#0A111E"/><path d="M31 76c0 12 10 14 20 14" fill="none" stroke="#0A111E" stroke-width="2.5"/><circle cx="52" cy="90" r="3" fill="#C6F432"/>`,
-    `<path d="M32 52c0-18 12-28 28-28s28 10 28 28z" fill="${cap}"/><path d="M32 49h64c8 0 10 9 2 9H32z" fill="${cap}"/><path d="M32 49h64c8 0 10 9 2 9H32z" fill="rgba(0,0,0,.3)"/><circle cx="60" cy="38" r="5" fill="rgba(0,0,0,.25)"/>`][A.x];
-  return `<svg class="avs" width="${w}" height="${w*1.25}" viewBox="0 0 120 150" aria-hidden="true">${back}<path d="M8 150c2-30 20-46 52-46s50 16 52 46z" fill="${j}"/><path d="M8 150c2-30 20-46 52-46v46z" fill="rgba(0,0,0,.14)"/><path d="M46 104l14 16 14-16z" fill="#0A111E"/><path d="M30 114l12 26" stroke="${st}" stroke-width="3.5" stroke-linecap="round"/><path d="M60 120v30" stroke="rgba(0,0,0,.35)" stroke-width="2"/>`+
-    `<rect x="50" y="84" width="20" height="26" rx="9" fill="${s}"/><rect x="50" y="84" width="20" height="26" rx="9" fill="rgba(0,0,0,.16)"/><circle cx="33" cy="66" r="6" fill="${s}"/><circle cx="87" cy="66" r="6" fill="${s}"/><ellipse cx="60" cy="62" rx="27" ry="31" fill="${s}"/>${hair}`+
-    `<path d="M43 57q6-4 12 0M65 57q6-4 12 0" stroke="rgba(16,21,31,.75)" stroke-width="2.4" fill="none" stroke-linecap="round"/><g class="eye"><ellipse cx="49" cy="66" rx="3.2" ry="3.8" fill="#10151F"/><ellipse cx="71" cy="66" rx="3.2" ry="3.8" fill="#10151F"/><circle cx="50" cy="64.6" r="1" fill="#fff"/><circle cx="72" cy="64.6" r="1" fill="#fff"/></g>`+
-    `<circle cx="43" cy="77" r="4.5" fill="rgba(255,90,90,.18)"/><circle cx="77" cy="77" r="4.5" fill="rgba(255,90,90,.18)"/><path d="M60 68v7h-3" stroke="rgba(0,0,0,.25)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M50 81q10 9 20 0" stroke="#10151F" stroke-width="2.6" fill="none" stroke-linecap="round"/>${ex}</svg>`};
-const roll=()=>{let n;do{n=CN[Math.random()*CN.length|0]}while(n===cn);cn=n;$('cnv').textContent='AGENT '+cn.toUpperCase()};
-const GR=[['Haut','s',SK,1],['Frisur','h',HS,0],['Haare','hc',HC,1],['Jacke','j',JC,1],['Extra','x',EX,0]];
-const renderAv=()=>{$('avbig').innerHTML=avatar(150);document.querySelectorAll('#opts button').forEach(b=>b.classList.toggle('on',A[b.dataset.k]===+b.dataset.v))};
-$('opts').innerHTML=GR.map(([l,k,list,sw])=>`<div class="og"><label>${l}</label><div class="ol">${list.map((v,i)=>sw?`<button class="swt" data-k="${k}" data-v="${i}" style="--c:${v}" aria-label="${l} ${i+1}"></button>`:`<button class="chp" data-k="${k}" data-v="${i}">${v}</button>`).join('')}</div></div>`).join('');
-$('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;A[b.dataset.k]=+b.dataset.v;sfx.tap();renderAv()});
-$('dice').addEventListener('click',()=>{roll();sfx.tap()});
-function openAv(){if(!cn)roll();renderAv();show('av')}
-$('bav').addEventListener('click',()=>{sfx.ok();boot()});
-
-/* scenes */
-const LINES=[24,33,42,51,60,69,78,87].map((y,i)=>`<rect x="10" y="${y}" width="${[92,98,84,96,90,98,80,60][i]}" height="3" fill="#B9B29C"/>`).join('');
-const HLS=[[22,22],[66,31],[40,49],[84,58],[30,76]].map((p,i)=>`<rect class="hl" style="animation-delay:${i*.2}s" x="${p[0]}" y="${p[1]}" width="7" height="7" rx="1.5" fill="#FF8A3D"/>`).join('');
-const SC={
-1:`<svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="s1b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12213A"/><stop offset="1" stop-color="#04070D"/></linearGradient><linearGradient id="s1s" x1="0" x2="1"><stop offset="0" stop-color="#C6F432" stop-opacity="0"/><stop offset=".5" stop-color="#C6F432"/><stop offset="1" stop-color="#C6F432" stop-opacity="0"/></linearGradient></defs>
-<rect width="320" height="130" fill="url(#s1b)"/><polygon points="210,0 250,0 330,130 130,130" fill="rgba(255,220,150,.08)"/><rect x="222" y="0" width="16" height="6" rx="2" fill="#FFE2A8"/><rect y="114" width="320" height="16" fill="#0A1322"/><rect y="113" width="320" height="1.5" fill="rgba(198,244,50,.35)"/>
-<g transform="translate(172 16) rotate(-5)"><rect x="3" y="4" width="118" height="100" rx="4" fill="rgba(0,0,0,.45)"/><rect width="118" height="100" rx="4" fill="#EDE7D6"/><rect x="10" y="10" width="44" height="5" fill="#8C8672"/>${LINES}${HLS}<rect class="beam" x="-2" y="-5" width="12" height="110" fill="url(#s1s)"/></g>
-${[0,1,2,3,4].map(i=>`<rect class="hgb" x="${14+i*25}" y="12" width="21" height="27" rx="5" fill="rgba(198,244,50,.07)" stroke="#C6F432" stroke-width=".8"/><text class="hgt" x="${24.5+i*25}" y="32"></text>`).join('')}</svg>`,
-2:`<svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="s2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14101C"/><stop offset="1" stop-color="#04070D"/></linearGradient></defs>
-<rect width="320" height="130" fill="url(#s2b)"/>${[40,80,120,160,200,240].map(x=>`<rect x="${x}" y="16" width="1" height="92" fill="rgba(130,160,200,.12)"/>`).join('')}<rect y="10" width="320" height="6" fill="#1C2840"/><rect y="108" width="320" height="22" fill="#0A1322"/><rect y="107" width="320" height="1.5" fill="rgba(255,59,71,.4)"/>
-${[84,130,150,205,215,250].map(x=>`<rect x="${x-4}" y="12" width="8" height="6" rx="2" fill="#4A5E82"/>`).join('')}
-<svg x="270" y="36" width="36" height="72" overflow="hidden"><rect width="36" height="72" fill="#02050A"/><rect x="6" y="20" width="24" height="52" fill="rgba(198,244,50,.25)"/><g class="dr"><rect width="36" height="72" fill="#16223A" stroke="#4A5E82" stroke-width="2"/><rect x="6" y="8" width="24" height="26" rx="2" fill="#0F1A2D"/><rect x="6" y="40" width="24" height="26" rx="2" fill="#0F1A2D"/></g></svg><circle class="dl" cx="288" cy="27" r="4"/>
-${[[84,120],[130,96],[150,190],[205,160],[215,255],[250,225]].map((p,i)=>`<line class="lz" style="animation-delay:${i*.27}s" x1="${p[0]}" y1="17" x2="${p[1]}" y2="107"/>`).join('')}</svg>`,
-3:`<svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="s3b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0C1A30"/><stop offset="1" stop-color="#04070D"/></linearGradient></defs>
-<rect width="320" height="130" fill="url(#s3b)"/><path d="M40 60V14M32 22l8-8 8 8" stroke="#4A5E82" stroke-width="2" fill="none"/><circle class="ring" cx="40" cy="14" r="9"/><circle class="ring" style="animation-delay:.7s" cx="40" cy="14" r="9"/>
-<rect x="96" y="12" width="212" height="104" rx="10" fill="#02060C" stroke="rgba(130,160,200,.35)"/>${[38,64,90].map(y=>`<rect x="100" y="${y}" width="204" height=".6" fill="rgba(130,160,200,.18)"/>`).join('')}${[140,180,220,260].map(x=>`<rect x="${x}" y="16" width=".6" height="96" fill="rgba(130,160,200,.18)"/>`).join('')}
-<text x="104" y="25" font-family="JetBrains Mono,monospace" font-size="7" fill="#8FA1BA" letter-spacing="1.5">FREQ 13.0 MHZ</text><text class="tor" x="204" y="80">TOR</text><path id="wv" d="M102 64H302" stroke="#FF3B47"/></svg>`};
+/* ================= V3: neue Spiele ================= */
 const COMM='<div class="comm"><span class="jf"><img alt=""></span><div><small>AGENT J. · EINSATZLEITUNG <i></i></small><p class="ct"></p></div></div>';
-[1,2,3,4,5].forEach(n=>{$('st'+n).innerHTML=(SC[n]?`<div class="sv">${SC[n]}<div class="tok"></div></div>`:'')+COMM});
+[1,2,3,4,5,6].forEach(n=>{$('st'+n).innerHTML=COMM});
 const jsrc=document.querySelector('.hero img').src;document.querySelectorAll('.jf img').forEach(i=>{i.src=jsrc});
-const MSG={1:()=>`Agent ${cn}, hier ist J. Deine Einladungskarte ist dein Werkzeug. Finde das Geheimwort im Brief!`,
-  2:()=>'Stark! Jetzt blockiert ein Lasergitter den Gang. Der Funkcode auf der Rückseite zeigt, welches Kabel wohin gehört.',
-  3:()=>'Die Laser sind aus! Wir haben einen Funkspruch abgefangen. Entschlüssle ihn für mich.',
-  4:()=>'Letzte Hürde: der Tresor. Die Aktennummer auf deiner Karte ist der Schlüssel.',
-  5:()=>`Mission erfüllt, Agent ${cn}! Jetzt brauche ich nur noch deine Zusage.`};
+const MSG={1:()=>`Agent ${name.split(' ')[0]}, hier ist J. Deine Einladungskarte ist dein Werkzeug. Fang das Geheimwort aus dem Datenstrom!`,
+  2:()=>'Stark! Jetzt blockiert ein Lasergitter den Gang. Der Funkcode auf der Rückseite verrät die Reihenfolge der Sicherungen.',
+  3:()=>'Die Laser sind aus! Wir haben einen Funkspruch abgefangen. Dreh die Scheibe auf die drei Zahlen.',
+  4:()=>'Letzte Hürde: der Tresor. Die Aktennummer auf deiner Karte ist der Code.',
+  5:()=>'Mission erfüllt! Jetzt brauche ich nur noch deine Zusage.',
+  6:()=>'Der Tresor ist offen! Eine Sache noch: Schieß das Siegtor.'};
 let tw=null;
 const talk=n=>{const p=$('st'+n).querySelector('.ct'),t=MSG[n]();clearInterval(tw);let i=0;p.textContent='';tw=setInterval(()=>{i+=2;p.textContent=t.slice(0,i);if(i>=t.length)clearInterval(tw)},24)};
-const glyphs=()=>document.querySelectorAll('#st1 .hgt').forEach((t,i)=>{t.textContent=boxes[i].value});
-boxes.forEach(b=>['input','keyup'].forEach(ev=>b.addEventListener(ev,glyphs)));
-let wraf=0;
-function wave(){cancelAnimationFrame(wraf);const p=$('wv'),COLS=['#FF3B47','#FF8A3D','#EAB308','#C6F432'];
-  const f=t=>{if(cur!==3)return;const k=dec.filter(Boolean).length,won=$('st3').classList.contains('won'),nz=won?0:[1,.6,.3,.08][k];let d='';
-    for(let x=0;x<=200;x+=4){const y=64+Math.sin(x*.07+t*.004)*15*(1-nz*.5)+nz*(Math.sin(x*.9+t*.03)*9+Math.sin(x*.37-t*.021)*8+(Math.random()-.5)*8);d+=(x?'L':'M')+(102+x)+' '+y.toFixed(1)}
-    p.setAttribute('d',d);p.setAttribute('stroke',won?'#3DDC84':COLS[k]);wraf=requestAnimationFrame(f)};wraf=requestAnimationFrame(f)}
-function v2start(){document.querySelectorAll('.tok').forEach(t=>{t.innerHTML=avatar(80)});$('avi').innerHTML=avatar(34)}
-function v2level(n){talk(n);if(n===3)wave()}
-function v2show(id){const w=$('wipe');w.classList.remove('go');void w.offsetWidth;w.classList.add('go');if(id==='s5')talk(5)}
-function v2win(n){$('b'+n).disabled=true;window.scrollTo({top:0,behavior:'smooth'});const st=$('st'+n);st.classList.add('won');
-  if(n===2)st.querySelectorAll('.lz').forEach((l,i)=>setTimeout(()=>{l.classList.add('off');tone(1500-i*120,.06,'square',.03)},200+i*150))}
-function v2final(){document.querySelector('.idph').innerHTML=avatar(86);$('idcn').textContent='CODENAME · '+cn.toUpperCase();const sc=fails+hints,n=sc===0?3:sc<4?2:1;
+
+/* --- Spiel 1: Datenstrom --- */
+const rainEl=$('rain');let orbs=[],li=0,raf1=0;
+boxes.forEach(b=>{b.readOnly=true;b.tabIndex=-1});
+const LET=[...WORD,...[...'TOKMBNIUPD'].filter(c=>!WORD.includes(c)).slice(0,7)];
+function g1tap(o){if(!o.on||li>=WORD.length)return;
+  if(o.c===WORD[li]){o.on=false;o.el.classList.add('gone');o.el.style.transform=`translate(${o.x}px,${o.y-50}px) scale(1.7)`;boxes[li].value=o.c;boxes[li].classList.add('pick');li++;sfx.ok();buzz(40);say('m1','',true);if(li===WORD.length)setTimeout(()=>$('b1').click(),400)}
+  else{fails++;sfx.bad();o.el.classList.add('no');setTimeout(()=>o.el.classList.remove('no'),450);say('m1','Das ist nicht der nächste Buchstabe. Schau in den Brief!',false)}}
+function g1start(){rainEl.querySelectorAll('.orb').forEach(o=>o.remove());li=0;const W=rainEl.clientWidth,H=rainEl.clientHeight,S=58;
+  orbs=LET.map(c=>{const el=document.createElement('button');el.className='orb';el.textContent=c;el.setAttribute('aria-label','Buchstabe '+c);rainEl.appendChild(el);
+    const o={c,el,x:Math.random()*(W-S),y:Math.random()*(H-S),vx:(Math.random()<.5?-1:1)*(.25+Math.random()*.4),vy:(Math.random()<.5?-1:1)*(.25+Math.random()*.4),on:true};
+    el.addEventListener('click',()=>g1tap(o));return o});
+  cancelAnimationFrame(raf1);const cv=$('rainc'),x=cv.getContext('2d');cv.width=W;cv.height=H;const cols=Array.from({length:Math.ceil(W/16)},()=>Math.random()*H);let n=0;
+  const f=()=>{if(cur!==1)return;if(n++%3===0){x.fillStyle='rgba(2,5,10,.2)';x.fillRect(0,0,W,H);x.fillStyle='rgba(198,244,50,.32)';x.font='12px monospace';cols.forEach((y,i)=>{x.fillText(String.fromCharCode(48+Math.random()*42|0),i*16,y);cols[i]=y>H+Math.random()*200?0:y+12})}
+    for(const o of orbs){if(!o.on)continue;o.x+=o.vx;o.y+=o.vy;if(o.x<0||o.x>W-S)o.vx*=-1;if(o.y<0||o.y>H-S)o.vy*=-1;o.el.style.transform=`translate(${o.x}px,${o.y}px)`}raf1=requestAnimationFrame(f)};f()}
+
+/* --- Spiel 2: Laserraum --- */
+const BEAMS={R:[[10,60,310,120],[30,170,290,40]],G:[[0,100,320,150],[60,10,250,190]],Y:[[20,30,300,160],[90,190,240,20]],B:[[0,140,320,70],[130,0,190,200]]};
+$('lroom').innerHTML=`<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#060A13"/><polygon points="0,0 320,0 210,50 110,50" fill="#0B1322"/><polygon points="0,200 320,200 210,150 110,150" fill="#0A1628"/><polygon points="0,0 110,50 110,150 0,200" fill="#0D182B"/><polygon points="320,0 210,50 210,150 320,200" fill="#0D182B"/>
+<rect x="110" y="50" width="100" height="100" fill="#101C32" stroke="#24344F"/><rect x="37" y="17" width="246" height="166" fill="none" stroke="rgba(130,160,200,.14)"/><rect x="73" y="33" width="174" height="134" fill="none" stroke="rgba(130,160,200,.14)"/>
+<path d="M0 200L110 150M320 200L210 150M107 200L145 150M213 200L175 150" stroke="rgba(198,244,50,.16)"/>
+<circle class="bdoor" cx="160" cy="104" r="34" fill="#16223A" stroke="#4A5E82" stroke-width="3"/><g stroke="#8FA3C6" stroke-width="4" stroke-linecap="round"><line x1="160" y1="84" x2="160" y2="124"/><line x1="140" y1="104" x2="180" y2="104"/></g><circle cx="160" cy="104" r="7" fill="#C6F432"/><circle class="bl" cx="160" cy="60" r="4"/>
+${COL.map(c=>BEAMS[c[0]].map((b,i)=>`<line class="lzb c${c[0]}" style="color:${c[2]};animation-delay:${i*.4}s" stroke="${c[2]}" x1="${b[0]}" y1="${b[1]}" x2="${b[2]}" y2="${b[3]}"/><circle cx="${b[0]}" cy="${b[1]}" r="3.5" fill="${c[2]}" class="lzb c${c[0]}" style="color:${c[2]}"/><circle cx="${b[2]}" cy="${b[3]}" r="3.5" fill="${c[2]}" class="lzb c${c[0]}" style="color:${c[2]}"/>`).join('')).join('')}
+<rect class="alm" width="320" height="200" fill="#FF2E3A" opacity="0"/></svg>`;
+const ORD=Object.keys(WIRES).sort((a,b)=>WIRES[a]-WIRES[b]);let fi=0;
+$('fuses').innerHTML=COL.map(c=>`<button class="fuse" data-f="${c[0]}" style="--c:${c[2]}" aria-label="Sicherung ${c[1]}"><i></i><span>${c[1]}</span></button>`).join('');
+$('fuses').addEventListener('click',e=>{const b=e.target.closest('.fuse');if(!b||b.classList.contains('off')||fi>=4)return;const k=b.dataset.f;
+  if(k===ORD[fi]){fi++;b.classList.add('off');document.querySelectorAll('.lzb.c'+k).forEach(l=>l.classList.add('off'));tone(1400,.08,'square',.04);tone(300,.25,'sawtooth',.03,80);buzz(40);conn[k]=WIRES[k];draw();say('m2','',true);if(fi===4){$('lroom').classList.add('clear');$('b2').click()}}
+  else{fails++;sfx.bad();const r=$('lroom');r.classList.remove('alarm');void r.offsetWidth;r.classList.add('alarm');say('m2','Alarm! Das war nicht die richtige Reihenfolge. Schau auf den Funkcode.',false)}});
+
+/* --- Spiel 3: Drehscheibe --- */
+const STEP=360/26;let dsel=0,da=0,dragA=null,wraf=0;
+const dial=$('dial');
+dial.innerHTML=`<svg viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="dg1" cx=".4" cy=".35"><stop offset="0" stop-color="#2A3B5C"/><stop offset="1" stop-color="#0C1424"/></radialGradient></defs><circle cx="150" cy="150" r="148" fill="#070C16" stroke="#4A5E82" stroke-width="2"/><g id="dring"><circle cx="150" cy="150" r="141" fill="url(#dg1)"/>${[...AL].map((c,i)=>`<g transform="rotate(${(i*STEP).toFixed(2)} 150 150)"><line x1="150" y1="12" x2="150" y2="22" stroke="#8FA3C6" stroke-width="2"/><text x="150" y="42" class="dn">${i+1}</text><text x="150" y="62" class="dl2">${c}</text></g>`).join('')}</g><circle cx="150" cy="150" r="76" fill="#02050A" stroke="#C6F432" stroke-width="1.5"/><text x="150" y="172" id="dnum" class="dbig">1</text><text x="150" y="198" class="dsm">ZAHL</text><path d="M150 28l-11-22h22z" fill="#C6F432" stroke="#071009" stroke-width="1.5"/></svg>`;
+const setD=()=>{$('dring').style.transform=`rotate(${da}deg)`;const o=dsel;dsel=((Math.round(-da/STEP)%26)+26)%26;$('dnum').textContent=dsel+1;if(dsel!==o)tone(900,.02,'square',.02)};
+const ang=e=>{const r=dial.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
+dial.addEventListener('pointerdown',e=>{dragA=ang(e);dial.classList.add('drag');try{dial.setPointerCapture(e.pointerId)}catch(_){}});
+dial.addEventListener('pointermove',e=>{if(dragA===null)return;const a=ang(e);let d=a-dragA;if(d>180)d-=360;if(d<-180)d+=360;dragA=a;da+=d;setD()});
+const dend=()=>{if(dragA===null)return;dragA=null;dial.classList.remove('drag');da=Math.round(da/STEP)*STEP;setD()};
+['pointerup','pointercancel'].forEach(ev=>dial.addEventListener(ev,dend));
+$('dprev').addEventListener('click',()=>{da+=STEP;setD()});
+$('dnext').addEventListener('click',()=>{da-=STEP;setD()});
+$('dlock').addEventListener('click',()=>{const k=dec.filter(Boolean).length;if(k>=3)return;const L=AL[dsel];
+  if(L===RADIO[k]){dec[k]=L;act=Math.min(2,k+1);paint();sfx.ok();buzz(40);say('m3','',true);if(k===2){$('dlock').disabled=true;$('b3').click()}}
+  else{fails++;sfx.bad();shake($('slots'));say('m3','Die '+(dsel+1)+' ist nicht Zahl '+(k+1)+' im Funkspruch. Schau auf die Karte.',false)}});
+function wave(){cancelAnimationFrame(wraf);const p=$('wv'),COLS=['#FF3B47','#FF8A3D','#EAB308','#3DDC84'];
+  const f=t=>{if(cur!==3)return;const k=dec.filter(Boolean).length,nz=[1,.6,.3,0][k];let d='';
+    for(let x=0;x<=204;x+=4){const y=20+Math.sin(x*.07+t*.004)*9*(1-nz*.5)+nz*(Math.sin(x*.9+t*.03)*5+Math.sin(x*.37-t*.021)*4+(Math.random()-.5)*5);d+=(x?'L':'M')+x+' '+y.toFixed(1)}
+    p.setAttribute('d',d);p.setAttribute('stroke',COLS[k]);wraf=requestAnimationFrame(f)};wraf=requestAnimationFrame(f)}
+
+/* --- Spiel 4: Tastenfeld --- */
+let kc='',kbusy=false;
+const lcd=()=>{$('lcd').innerHTML=[0,1,2,3].map(i=>(i===2?'<i>/</i>':'')+`<b class="${kc[i]?'f':''}">${kc[i]||'_'}</b>`).join('')};lcd();
+$('keys').innerHTML=[1,2,3,4,5,6,7,8,9,'C',0,'<'].map(k=>`<button data-k="${k}"${k==='C'?' class="fn" aria-label="Alles löschen"':k==='<'?' class="fn" aria-label="Letzte Ziffer löschen"':''}>${k==='<'?'⌫':k}</button>`).join('');
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||kbusy)return;const k=b.dataset.k;tone(1500,.03,'square',.025);
+  if(k==='C')kc='';else if(k==='<')kc=kc.slice(0,-1);else if(kc.length<4)kc+=k;lcd();
+  if(kc.length===4){kbusy=true;setTimeout(()=>{[...kc].forEach((d,i)=>{dg[i]=+d});$('b4').click();if(kc!==SAFE){kc='';lcd();kbusy=false}},350)}});
+
+/* --- Bonus: Elfmeter --- */
+$('pitch').innerHTML=`<svg id="pks" viewBox="0 0 320 360" role="img" aria-label="Fußballtor mit Torwart"><defs><linearGradient id="pk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1830"/><stop offset="1" stop-color="#050A14"/></linearGradient><linearGradient id="pk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11552F"/><stop offset="1" stop-color="#062012"/></linearGradient><pattern id="net" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0L10 10M10 0L0 10" stroke="rgba(238,242,247,.24)" stroke-width=".8"/></pattern></defs>
+<rect width="320" height="200" fill="url(#pk1)"/><circle cx="36" cy="26" r="34" fill="rgba(255,240,200,.1)"/><circle cx="284" cy="26" r="34" fill="rgba(255,240,200,.1)"/><circle cx="36" cy="26" r="6" fill="#FFF3D0"/><circle cx="284" cy="26" r="6" fill="#FFF3D0"/>
+${Array.from({length:40},(_,i)=>`<circle cx="${8+i*8}" cy="${168+(i%3)*6}" r="3" fill="rgba(130,160,200,${.12+(i%4)*.05})"/>`).join('')}
+<rect y="190" width="320" height="170" fill="url(#pk2)"/>${[0,1,2,3].map(i=>`<polygon points="${-40+i*120},360 ${20+i*120},360 ${130+i*30},190 ${115+i*30},190" fill="rgba(255,255,255,.04)"/>`).join('')}<path d="M0 190H320M24 360L78 190M296 360L242 190" stroke="rgba(255,255,255,.35)" stroke-width="2" fill="none"/>
+<g class="goalg"><rect x="56" y="76" width="208" height="114" fill="url(#net)"/><path d="M56 190V76H264V190" fill="none" stroke="#F4F6FA" stroke-width="6" stroke-linejoin="round"/></g>
+<rect class="aim" x="62" y="82" width="196" height="106" rx="6" fill="none" stroke="#C6F432" stroke-width="2" stroke-dasharray="6 6"/>
+<g transform="translate(160 152)"><g id="kp"><g class="kpi"><path d="M-17 -18L-48 -42M17 -18L48 -42" stroke="#1C2840" stroke-width="10" stroke-linecap="round"/><circle cx="-50" cy="-44" r="8" fill="#C6F432"/><circle cx="50" cy="-44" r="8" fill="#C6F432"/><rect x="-19" y="-30" width="38" height="66" rx="13" fill="#16223A" stroke="#4A5E82" stroke-width="2"/><path d="M-19 -6H19" stroke="#C6F432" stroke-width="4"/><circle cx="0" cy="-44" r="15" fill="#1C2840" stroke="#4A5E82" stroke-width="2"/><rect x="-10" y="-49" width="20" height="7" rx="3.5" fill="#FF2E3A"/></g></g></g>
+<text class="gtx" x="160" y="150">TOR!</text><ellipse cx="160" cy="338" rx="22" ry="5" fill="rgba(0,0,0,.4)"/>
+<g id="ball"><circle cx="160" cy="318" r="22" fill="#F4F6FA" stroke="#0A111E" stroke-width="2"/><polygon points="160,309 169,315.500 165.500,326 154.500,326 151,315.500" fill="#0A111E"/><g stroke="#0A111E" stroke-width="2"><line x1="160" y1="309" x2="160" y2="297"/><line x1="169" y1="315.500" x2="181" y2="312"/><line x1="165.500" y1="326" x2="172" y2="337"/><line x1="154.500" y1="326" x2="148" y2="337"/><line x1="151" y1="315.500" x2="139" y2="312"/></g></g></svg>`;
+let shot=false;
+const shoot=(tx,ty)=>{if(shot)return;shot=true;tx=Math.max(70,Math.min(250,tx));ty=Math.max(92,Math.min(172,ty));const left=tx<160;
+  $('pks').classList.add('shot');$('kp').style.transform=`translate(${left?44:-44}px,10px) rotate(${left?48:-48}deg)`;
+  $('ball').style.transform=`translate(${tx-160}px,${ty-318}px) scale(.55)`;tone(160,.18,'sine',.08,60);
+  setTimeout(()=>{$('pks').classList.add('goal');sfx.win();buzz([100,50,200]);confetti();say('m6','TOOOR! Was für ein Schuss!',true)},560);
+  setTimeout(()=>show('s5'),2800)};
+$('pks').addEventListener('click',e=>{const r=$('pks').getBoundingClientRect();shoot((e.clientX-r.left)/r.width*320,(e.clientY-r.top)/r.height*360)});
+$('bshoot').addEventListener('click',()=>shoot(Math.random()<.5?84:236,104));
+
+/* --- Hooks --- */
+function v3level(n){talk(n);if(n===1)g1start();if(n===3)wave()}
+function v3show(id){const w=$('wipe');w.classList.remove('go');void w.offsetWidth;w.classList.add('go');if(id==='s5')talk(5);if(id==='pk')talk(6)}
+function v3final(){const sc=fails+hints,n=sc===0?3:sc<4?2:1;
   $('stars').innerHTML=[0,1,2].map(i=>`<svg class="${i<n?'on':''}" style="animation-delay:${.3+i*.25}s" width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>`).join('')}
 const idc=document.querySelector('.idc');
 idc.addEventListener('pointermove',e=>{const r=idc.getBoundingClientRect();idc.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*12}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*10}deg)`});
 idc.addEventListener('pointerleave',()=>{idc.style.transform=''});
-/* background particles */
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const c=$('bgfx'),x=c.getContext('2d');let W,H;const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener('resize',rs);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const c=$('bgfx'),x=c.getContext('2d');let W,H;const rz=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rz();addEventListener('resize',rz);
   const P=Array.from({length:42},()=>({x:Math.random(),y:Math.random(),z:Math.random()*.8+.2,p:Math.random()*6}));
   const run=t=>{x.clearRect(0,0,W,H);for(const p of P){p.y-=.00035*p.z;if(p.y<-.02){p.y=1.02;p.x=Math.random()}const a=(.25+.25*Math.sin(t*.001+p.p))*p.z;x.fillStyle=p.p>4.5?`rgba(255,59,71,${a})`:`rgba(198,244,50,${a})`;x.beginPath();x.arc(p.x*W+Math.sin(t*.0004+p.p)*20*p.z,p.y*H,1+p.z*1.8,0,7);x.fill()}requestAnimationFrame(run)};requestAnimationFrame(run)}
 
