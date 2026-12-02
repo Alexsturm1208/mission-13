@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#04070D">
+<title>Zentrale J13</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04070D;--line:rgba(130,160,200,.16);--line2:rgba(130,160,200,.3);--ink:#EEF2F7;--mute:#8FA1BA;--acc:#C6F432;--org:#FF8A3D;--red:#FF3B47;--ok:#3DDC84}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;min-height:100dvh;background:radial-gradient(90% 50% at 50% 0%,#12213A 0%,transparent 70%),var(--bg)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(rgba(130,160,200,.045) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(130,160,200,.045) 1px,transparent 1px) 0 0/28px 28px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%)}
+.hide{display:none!important}
+.wrap{position:relative;max-width:1100px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px 48px}
+h1,h2{font-family:"Bebas Neue",sans-serif;font-weight:400;letter-spacing:1px;line-height:.95;margin:0}
+h1{font-size:44px}h2{font-size:28px;margin-bottom:12px}
+.eyebrow{font:500 11px "JetBrains Mono",monospace;letter-spacing:3px;color:var(--acc);text-transform:uppercase}
+.mono{font-family:"JetBrains Mono",monospace}
+button{font:600 14px Inter,sans-serif;color:var(--ink);border:1px solid var(--line2);background:rgba(255,255,255,.04);border-radius:12px;min-height:42px;padding:0 14px;cursor:pointer}
+button:hover{border-color:rgba(198,244,50,.5)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--org);outline-offset:2px}
+.cta{background:linear-gradient(180deg,#DAFF5C,var(--acc) 60%,#ADD61E);color:#071009;border:0;font:400 22px "Bebas Neue";letter-spacing:2px;min-height:50px}
+.panel{background:linear-gradient(180deg,rgba(18,30,52,.85),rgba(8,14,26,.92));border:1px solid var(--line2);border-radius:20px;padding:18px;box-shadow:0 30px 60px -24px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05)}
+/* login */
+#login{min-height:80dvh;display:grid;place-items:center}
+#login .panel{width:min(400px,100%)}
+#login label{display:block;font:500 11px "JetBrains Mono";letter-spacing:2px;color:var(--mute);margin:18px 0 8px}
+#login input{width:100%;font:500 17px Inter;color:var(--ink);background:rgba(2,5,10,.75);border:1px solid var(--line2);border-radius:12px;padding:14px 16px}
+#login .cta{width:100%;margin-top:14px}
+.err{min-height:22px;margin-top:10px;color:var(--red);font-weight:600;font-size:14px}
+/* head */
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.upd{font:500 11px "JetBrains Mono";color:var(--mute);letter-spacing:1px;margin-top:6px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.st{padding:14px 16px;border-radius:16px;background:rgba(14,24,42,.8);border:1px solid var(--line2)}
+.st small{display:block;font:500 10px "JetBrains Mono";letter-spacing:2px;color:var(--mute);text-transform:uppercase}
+.st b{display:block;font:400 46px/1 "Bebas Neue";margin-top:6px}
+.st.yes b{color:var(--acc);text-shadow:0 0 18px rgba(198,244,50,.35)}.st.no b{color:var(--org)}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:rgba(130,160,200,.15);margin-top:10px}
+.bar i{background:var(--acc)}.bar u{background:var(--org)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
+/* list */
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) 92px minmax(0,1.2fr) minmax(0,2fr) 40px;gap:10px;align-items:start;padding:12px 4px;border-top:1px solid var(--line)}
+.row.h{border-top:0;padding-top:0;font:500 10px "JetBrains Mono";letter-spacing:2px;color:var(--mute);text-transform:uppercase}
+.nm{font-weight:700;font-size:16px}.when{font:500 11px "JetBrains Mono";color:var(--mute)}
+.pill{display:inline-block;font:700 11px "JetBrains Mono";letter-spacing:1px;padding:4px 9px;border-radius:20px}
+.pill.y{background:rgba(198,244,50,.14);color:var(--acc);border:1px solid rgba(198,244,50,.4)}
+.pill.n{background:rgba(255,138,61,.12);color:#FFC59E;border:1px solid rgba(255,138,61,.4)}
+.tel a{color:var(--ink);text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:14px}.tel a:hover{color:var(--acc)}
+.note{font-size:14px;color:#C3CEDD;white-space:pre-wrap;word-break:break-word}
+.note.has{color:#FFE2C8;background:rgba(255,138,61,.08);border-left:3px solid var(--org);padding:6px 10px;border-radius:0 8px 8px 0}
+.del{min-height:34px;width:36px;padding:0;color:var(--mute);font-size:16px}
+.del:hover{color:var(--red);border-color:rgba(255,59,71,.6)}
+.empty{padding:28px 8px;text-align:center;color:var(--mute)}
+/* leaderboard */
+.lb{list-style:none;margin:0;padding:0;counter-reset:r}
+.lb li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 4px;border-top:1px solid var(--line);counter-increment:r}
+.lb li:first-child{border-top:0}
+.lb li::before{content:counter(r);font:400 26px "Bebas Neue";color:var(--mute);text-align:center}
+.lb li:nth-child(1)::before{color:#FFD23F;text-shadow:0 0 14px rgba(255,210,63,.6)}
+.lb li:nth-child(2)::before{color:#D7DEE8}.lb li:nth-child(3)::before{color:#E09A5B}
+.lb b{font-weight:700}.lb small{display:block;font:500 11px "JetBrains Mono";color:var(--mute)}
+.lb .t{font:700 18px "JetBrains Mono";color:var(--acc)}
+.stars{color:#FFD23F;letter-spacing:1px;font-size:12px}
+.notes{margin-top:16px}
+.notes .it{padding:10px 0;border-top:1px solid var(--line)}.notes .it:first-of-type{border-top:0}
+@media (max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row.h{display:none}
+  .row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n p" "t t" "o o" "d d";gap:6px 10px;padding:14px 2px}
+  .row>.c1{grid-area:n}.row>.c2{grid-area:p;justify-self:end}.row>.c3{grid-area:t}.row>.c4{grid-area:o}.row>.c5{grid-area:d;justify-self:end}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="login">
+<div class="panel">
+<div class="eyebrow">// Zentrale J13 · Zugang</div>
+<h1 style="margin-top:6px">Auswertung</h1>
+<p style="color:var(--mute);margin:10px 0 0">Nur für die Einsatzleitung. Bitte das Passwort eingeben.</p>
+<form id="lf">
+<label for="pw">Passwort</label>
+<input id="pw" type="password" autocomplete="current-password" required>
+<button class="cta" type="submit">Zentrale öffnen</button>
+<div class="err" id="lerr" role="alert"></div>
+</form>
+</div>
+</section>
+
+<section id="dash" class="hide">
+<div class="top">
+<div><div class="eyebrow">// Zentrale J13 · Einsatzmeldungen</div><h1 style="margin-top:6px">Mission 13 · Anmeldungen</h1><div class="upd" id="upd"></div></div>
+<div class="acts"><button id="reload">Aktualisieren</button><button id="csv">Als CSV/Excel laden</button><button id="logout">Abmelden</button></div>
+</div>
+
+<div class="stats">
+<div class="st yes"><small>Zusagen</small><b id="sy">0</b></div>
+<div class="st no"><small>Absagen</small><b id="sn">0</b></div>
+<div class="st"><small>Gesamt</small><b id="sa">0</b><div class="bar"><i id="by" style="width:0"></i><u id="bn" style="width:0"></u></div></div>
+<div class="st"><small>Ø Spielzeit</small><b id="sz">–</b></div>
+</div>
+
+<div class="grid2">
+<div class="panel">
+<h2>Alle Anmeldungen</h2>
+<div class="row h"><span class="c1">Agent</span><span class="c2">Zusage</span><span class="c3">Telefon Eltern</span><span class="c4">Gut zu wissen</span><span class="c5"></span></div>
+<div id="list"></div>
+</div>
+<div>
+<div class="panel">
+<h2>Bestenliste</h2>
+<ol class="lb" id="lb"></ol>
+</div>
+<div class="panel notes">
+<h2>Allergien &amp; Hinweise</h2>
+<div id="notes"></div>
+</div>
+</div>
+</div>
+</section>
+
+</div>
+<script>
+{
+const API='/api/zentrale';
+const $=id=>document.getElementById(id);
+let PW='',ITEMS=[];
+try{PW=sessionStorage.getItem('zpw')||''}catch(e){}
+
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const when=iso=>{try{return new Date(iso).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
+const stars=e=>{const sc=(e.fails||0)+(e.hints||0);return sc===0?3:sc<4?2:1};
+const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n};
+
+async function load(){
+  const r=await fetch(API,{headers:{'x-passwort':PW},cache:'no-store'});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error||'Fehler '+r.status);
+  ITEMS=d.items||[];render();
+}
+
+function render(){
+  const yes=ITEMS.filter(e=>e.rsvp),no=ITEMS.filter(e=>!e.rsvp),n=ITEMS.length;
+  $('sy').textContent=yes.length;$('sn').textContent=no.length;$('sa').textContent=n;
+  $('by').style.width=n?yes.length/n*100+'%':0;$('bn').style.width=n?no.length/n*100+'%':0;
+  const ts=ITEMS.filter(e=>e.seconds>0);$('sz').textContent=ts.length?fmt(Math.round(ts.reduce((a,e)=>a+e.seconds,0)/ts.length)):'–';
+  $('upd').textContent='Stand: '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr';
+
+  const L=$('list');L.replaceChildren();
+  if(!n)L.append(el('div','empty','Noch keine Anmeldungen. Sobald jemand die Mission schafft, erscheint er hier.'));
+  for(const e of ITEMS){
+    const row=el('div','row');
+    const c1=el('div','c1');c1.append(el('div','nm',e.name),el('div','when',when(e.ts)));
+    const c2=el('div','c2');c2.append(el('span','pill '+(e.rsvp?'y':'n'),e.rsvp?'DABEI':'ABSAGE'));
+    const c3=el('div','c3 tel');if(e.tel){const a=el('a',null,e.tel);a.href='tel:'+e.tel.replace(/[^\d+]/g,'');c3.append(a)}else c3.append(el('span','when','–'));
+    const c4=el('div','c4 note'+(e.note?' has':''),e.note||'–');
+    const c5=el('div','c5');const b=el('button','del','✕');b.title='Eintrag löschen';b.setAttribute('aria-label','Eintrag von '+e.name+' löschen');
+    b.addEventListener('click',()=>del(e));c5.append(b);
+    row.append(c1,c2,c3,c4,c5);L.append(row);
+  }
+
+  const lb=$('lb');lb.replaceChildren();
+  const best=ITEMS.filter(e=>e.seconds>0).sort((a,b)=>a.seconds-b.seconds||(a.fails+a.hints)-(b.fails+b.hints)).slice(0,10);
+  if(!best.length)lb.append(el('li','empty','Noch keine Zeiten.'));
+  for(const e of best){const li=el('li');const m=el('div');m.append(el('b',null,e.name),el('small',null,'Fehler '+e.fails+' · Tipps '+e.hints+' '),);
+    m.lastChild.append(el('span','stars','★'.repeat(stars(e))));li.append(m,el('span','t',fmt(e.seconds)));lb.append(li)}
+
+  const N=$('notes');N.replaceChildren();const withNote=ITEMS.filter(e=>e.note);
+  if(!withNote.length)N.append(el('div','empty','Keine Hinweise.'));
+  for(const e of withNote){const it=el('div','it');it.append(el('b',null,e.name+': '),el('span','note',e.note));N.append(it)}
+}
+
+async function del(e){
+  if(!confirm('Eintrag von „'+e.name+'“ wirklich löschen? Das lässt sich nicht rückgängig machen.'))return;
+  const r=await fetch(API+'?id='+encodeURIComponent(e.id),{method:'DELETE',headers:{'x-passwort':PW}});
+  if(r.ok){ITEMS=ITEMS.filter(x=>x.id!==e.id);render()}else alert('Löschen hat nicht geklappt.');
+}
+
+function csv(){
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const rows=[['Vorname','Zusage','Telefon Eltern','Gut zu wissen','Spielzeit','Fehler','Tipps','Angemeldet am']]
+    .concat(ITEMS.map(e=>[e.name,e.rsvp?'Ja':'Nein',e.tel,e.note,e.seconds?fmt(e.seconds):'',e.fails,e.hints,when(e.ts)]));
+  const blob=new Blob(['﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mission13-anmeldungen.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+async function enter(){
+  try{await load();$('login').classList.add('hide');$('dash').classList.remove('hide');try{sessionStorage.setItem('zpw',PW)}catch(e){}}
+  catch(err){$('lerr').textContent=err.message;try{sessionStorage.removeItem('zpw')}catch(e){}$('login').classList.remove('hide');$('dash').classList.add('hide')}
+}
+$('lf').addEventListener('submit',e=>{e.preventDefault();PW=$('pw').value;$('lerr').textContent='';enter()});
+$('reload').addEventListener('click',()=>load().catch(err=>alert(err.message)));
+$('csv').addEventListener('click',csv);
+$('logout').addEventListener('click',()=>{PW='';ITEMS=[];try{sessionStorage.removeItem('zpw')}catch(e){}$('pw').value='';$('dash').classList.add('hide');$('login').classList.remove('hide')});
+if(PW)enter();
+}
+</script>
+</body>
+</html>

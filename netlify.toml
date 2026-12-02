@@ -1,0 +1,13 @@
+# Netlify: veröffentlicht nur die Spielseiten (nicht package.json, tools usw.)
+[build]
+  command = "rm -rf _site && mkdir -p _site && cp index.html robots.txt .nojekyll _site/ && cp -r neu zentrale _site/"
+  publish = "_site"
+
+[functions]
+  directory = "netlify/functions"
+
+[[headers]]
+  for = "/zentrale/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"

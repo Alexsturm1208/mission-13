@@ -464,7 +464,7 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--acc);box-shadow:0
 <div class="seg"><button id="yes">Ich bin dabei</button><button id="no" class="no">Leider nicht</button></div>
 <div class="fld" id="telf"><label for="tel">Telefon deiner Eltern</label><input class="f" id="tel" type="tel" autocomplete="tel" placeholder="für Rückfragen und Abholung"></div>
 <div class="fld"><label for="note">Gut zu wissen</label><textarea class="f" id="note" placeholder="Allergien, Abholung … (optional)"></textarea></div>
-<button class="cta" id="b5">Anmeldung absenden</button>
+<input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><button class="cta" id="b5">Anmeldung absenden</button>
 <div class="msg" id="m5"></div>
 <a id="fallback" class="cta hide" style="display:grid;place-items:center;text-decoration:none" href="#">Anmeldung im Formular bestätigen</a>
 </div></div>
@@ -500,6 +500,7 @@ const SAFE='0602';                // Tresorcode = Aktennummer 06/02 auf der Kart
 const WORD='LASER';               // markierte Buchstaben im Brief
 const WIRES={Y:3,R:1,B:4,G:2};    // Funkcode der Kartenrückseite
 const RADIO='TOR';                // Funkspruch 20 · 15 · 18 im Einsatzplan
+const API='https://mission-13.netlify.app/api/rsvp'; // eigene Speicherung (Netlify)
 const FORM={                      // Google-Formular (aus dem vorausgefüllten Link)
   id:'1FAIpQLSdbG1MsRcqMJMIOcQSxS-Fo7srvhraJ58q7nS5vcTuer4xAVA',                          // z. B. 1FAIpQLSe...
   name:'entry.1320706792', rsvp:'entry.540474974', tel:'entry.1965710453', note:'entry.1040154316', time:'entry.154057540'   // z. B. 'entry.123456789'
@@ -630,12 +631,10 @@ const finish=()=>{const first=name.split(' ')[0];$('fails').textContent=fails;$(
 $('b5').addEventListener('click',async()=>{
   if(rs===null){sfx.bad();return say('m5','Sag uns bitte, ob du dabei bist.',false)}
   if(rs&&$('tel').value.trim().length<6){sfx.bad();shake($('tel'));return say('m5','Bitte gib eine Telefonnummer deiner Eltern an.',false)}
-  const data={[FORM.name]:name,[FORM.rsvp]:rs?'Ja':'Nein',[FORM.tel]:$('tel').value.trim(),[FORM.note]:$('note').value.trim(),[FORM.time]:$('t5').textContent+' (Fehler '+fails+', Tipps '+hints+')'};
-  if(!FORM.id){say('m5','Testmodus: Das Anmeldeformular ist noch nicht verbunden.',false);setTimeout(finish,1200);return}
-  const b=$('b5');b.disabled=true;b.innerHTML='<span class="spin"></span>';const body=new URLSearchParams(data);
-  try{await fetch('https://docs.google.com/forms/d/e/'+FORM.id+'/formResponse',{method:'POST',mode:'no-cors',body});finish()}
-  catch(e){b.classList.add('hide');const a=$('fallback');a.href='https://docs.google.com/forms/d/e/'+FORM.id+'/viewform?usp=pp_url&'+body.toString();a.classList.remove('hide');
-    say('m5','Fast geschafft: Tippe unten und dann im Formular auf „Senden“.',true);a.addEventListener('click',()=>setTimeout(finish,600),{once:true})}});
+  const t=$('t5').textContent.split(':'),payload={name,rsvp:!!rs,tel:$('tel').value.trim(),note:$('note').value.trim(),seconds:(+t[0])*60+(+t[1]),fails,hints,website:$('hp').value};
+  const b=$('b5');b.disabled=true;b.innerHTML='<span class="spin"></span>';
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!r.ok)throw new Error(r.status);finish()}
+  catch(e){b.disabled=false;b.textContent='Nochmal senden';say('m5','Senden hat nicht geklappt. Prüfe die Internetverbindung und tippe nochmal.',false)}});
 
 /* confetti */
 const confetti=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=$('confetti'),x=c.getContext('2d');const W=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';
