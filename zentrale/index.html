@@ -58,6 +58,19 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--org);outline-of
 .del{min-height:34px;width:36px;padding:0;color:var(--mute);font-size:16px}
 .del:hover{color:var(--red);border-color:rgba(255,59,71,.6)}
 .empty{padding:28px 8px;text-align:center;color:var(--mute)}
+.c5{display:flex;gap:6px;justify-content:flex-end}
+.del:first-child:hover{color:var(--acc);border-color:rgba(198,244,50,.6)}
+.row.editing{display:block;background:rgba(198,244,50,.04);border-radius:14px;padding:14px;border:1px solid rgba(198,244,50,.3)}
+.edit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fl{display:block}.fl>span{display:block;font:500 10px "JetBrains Mono";letter-spacing:2px;color:var(--mute);text-transform:uppercase;margin-bottom:6px}
+.fl input,.fl textarea{width:100%;font:500 15px Inter;color:var(--ink);background:rgba(2,5,10,.75);border:1px solid var(--line2);border-radius:10px;padding:10px 12px}
+.fl textarea{min-height:70px;resize:vertical}
+.edit .fl:nth-child(4),.eacts,.edit .err{grid-column:1/-1}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:rgba(2,5,10,.75);border:1px solid var(--line2);border-radius:12px}
+.seg2 button{border:0;min-height:36px;color:var(--mute)}
+.seg2 .on.y{background:var(--acc);color:#071009}.seg2 .on.n{background:var(--org);color:#1A0E04}
+.eacts{display:flex;justify-content:flex-end;gap:8px}.eacts .cta{min-height:42px;font-size:20px;padding:0 22px}
+@media (max-width:860px){.edit{grid-template-columns:minmax(0,1fr)}}
 /* leaderboard */
 .lb{list-style:none;margin:0;padding:0;counter-reset:r}
 .lb li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 4px;border-top:1px solid var(--line);counter-increment:r}
@@ -160,8 +173,11 @@ function render(){
     const c2=el('div','c2');c2.append(el('span','pill '+(e.rsvp?'y':'n'),e.rsvp?'DABEI':'ABSAGE'));
     const c3=el('div','c3 tel');if(e.tel){const a=el('a',null,e.tel);a.href='tel:'+e.tel.replace(/[^\d+]/g,'');c3.append(a)}else c3.append(el('span','when','–'));
     const c4=el('div','c4 note'+(e.note?' has':''),e.note||'–');
-    const c5=el('div','c5');const b=el('button','del','✕');b.title='Eintrag löschen';b.setAttribute('aria-label','Eintrag von '+e.name+' löschen');
-    b.addEventListener('click',()=>del(e));c5.append(b);
+    const c5=el('div','c5');
+    const ed=el('button','del','✎');ed.title='Eintrag bearbeiten';ed.setAttribute('aria-label','Eintrag von '+e.name+' bearbeiten');ed.addEventListener('click',()=>edit(row,e));
+    const b=el('button','del','✕');b.title='Eintrag löschen';b.setAttribute('aria-label','Eintrag von '+e.name+' löschen');b.addEventListener('click',()=>del(e));
+    c5.append(ed,b);
+    if(e.edited)c1.append(el('div','when','bearbeitet '+when(e.edited)));
     row.append(c1,c2,c3,c4,c5);L.append(row);
   }
 
@@ -174,6 +190,26 @@ function render(){
   const N=$('notes');N.replaceChildren();const withNote=ITEMS.filter(e=>e.note);
   if(!withNote.length)N.append(el('div','empty','Keine Hinweise.'));
   for(const e of withNote){const it=el('div','it');it.append(el('b',null,e.name+': '),el('span','note',e.note));N.append(it)}
+}
+
+function edit(row,e){
+  const f=el('form','edit');let rs=!!e.rsvp;
+  const inp=(lab,val,type,area)=>{const w=el('label','fl');w.append(el('span',null,lab));const i=el(area?'textarea':'input');if(!area)i.type=type||'text';i.value=val||'';w.append(i);return[w,i]};
+  const [wn,iname]=inp('Vorname',e.name),[wt,itel]=inp('Telefon Eltern',e.tel,'tel'),[wo,inote]=inp('Gut zu wissen',e.note,null,true);
+  iname.maxLength=30;itel.maxLength=40;inote.maxLength=600;
+  const seg=el('div','seg2'),by=el('button',null,'Dabei'),bn=el('button',null,'Absage');by.type=bn.type='button';
+  const paint=()=>{by.className=rs?'on y':'';bn.className=rs?'':'on n'};paint();
+  by.addEventListener('click',()=>{rs=true;paint()});bn.addEventListener('click',()=>{rs=false;paint()});seg.append(by,bn);
+  const ws=el('div','fl');ws.append(el('span',null,'Zusage'),seg);
+  const acts=el('div','eacts'),save=el('button','cta','Speichern'),cancel=el('button',null,'Abbrechen'),msg=el('div','err');
+  save.type='submit';cancel.type='button';cancel.addEventListener('click',render);acts.append(cancel,save);
+  f.append(wn,ws,wt,wo,acts,msg);
+  f.addEventListener('submit',async ev=>{ev.preventDefault();save.disabled=true;msg.textContent='';
+    try{const r=await fetch(API+'?id='+encodeURIComponent(e.id),{method:'PUT',headers:{'x-passwort':PW,'Content-Type':'application/json'},body:JSON.stringify({name:iname.value,rsvp:rs,tel:itel.value,note:inote.value})});
+      const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Fehler '+r.status);
+      ITEMS=ITEMS.map(x=>x.id===e.id?d.item:x);render()}
+    catch(err){msg.textContent='Speichern hat nicht geklappt: '+err.message;save.disabled=false}});
+  row.replaceChildren(f);row.classList.add('editing');iname.focus();
 }
 
 async function del(e){
