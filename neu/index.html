@@ -258,8 +258,6 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--acc);box-shadow:0
 .ct{margin:3px 0 0;font-size:14px;line-height:1.4;color:var(--ink);min-height:40px}
 
 /* Spiel 1: Datenstrom */
-#b1,#b2,#b4,#wheels{display:none}
-.code input{pointer-events:none}
 .rain{position:relative;height:280px;margin-top:14px;border-radius:14px;overflow:hidden;background:#02050A;border:1px solid var(--line2);touch-action:manipulation}
 .rain canvas{position:absolute;inset:0;width:100%;height:100%}
 .orb{position:absolute;left:0;top:0;width:58px;height:58px;min-height:0;padding:0;border-radius:50%;font:700 25px "JetBrains Mono";color:var(--acc);background:radial-gradient(circle at 35% 30%,rgba(198,244,50,.38),rgba(10,20,36,.92) 70%);border:1.5px solid rgba(198,244,50,.65);box-shadow:0 0 18px rgba(198,244,50,.35),inset 0 0 12px rgba(198,244,50,.2);text-shadow:0 0 10px rgba(198,244,50,.7);will-change:transform;transition:none}
@@ -296,7 +294,6 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--acc);box-shadow:0
 .drow .cta{margin-top:0}.drow .ghost{min-height:54px;padding:0;font-size:20px;color:var(--ink)}
 
 /* Spiel 4: Tastenfeld */
-.vault{width:min(190px,54vw)}
 .lcd{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px;padding:8px;border-radius:12px;background:#02050A;box-shadow:inset 0 6px 12px rgba(0,0,0,.8),0 0 0 1px #24354F}
 .lcd b{width:38px;text-align:center;font:700 38px "JetBrains Mono";color:rgba(198,244,50,.22)}
 .lcd b.f{color:var(--acc);text-shadow:0 0 14px rgba(198,244,50,.6)}
@@ -392,23 +389,23 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--acc);box-shadow:0
 <!-- GAME -->
 <main class="app hide" id="game">
 <div class="hud"><span class="agent"><span class="av" id="avi">A</span><span>AGENT <b id="who">—</b></span></span><span style="display:flex;gap:8px;align-items:center"><button class="tipbtn" id="tip">TIPP</button><span class="time" id="clock">00:00</span></span></div>
-<div class="nodes" id="nodes"><div class="fill" id="nfill" style="width:0"></div><div class="nd"><b>1</b>Code</div><div class="nd"><b>2</b>Laser</div><div class="nd"><b>3</b>Funk</div><div class="nd"><b>4</b>Tresor</div></div>
+<div class="nodes" id="nodes"><div class="fill" id="nfill" style="width:0"></div><div class="nd"><b>1</b>Code</div><div class="nd"><b>2</b>Kabel</div><div class="nd"><b>3</b>Funk</div><div class="nd"><b>4</b>Tresor</div></div>
 
 <div id="l1" class="lv hide">
-<div class="lhead"><span class="lnum" aria-hidden="true">01</span><div class="eyebrow">Prüfung 1 von 4</div><h2>Das Geheimwort</h2><p>Im Brief deiner Einladung sind fünf Buchstaben farbig markiert. Fang sie in der richtigen Reihenfolge aus dem Datenstrom.</p></div>
+<div class="lhead"><span class="lnum" aria-hidden="true">01</span><div class="eyebrow">Prüfung 1 von 4</div><h2>Das Geheimwort</h2><p>Im Brief deiner Einladung sind fünf Buchstaben farbig markiert. Lies sie der Reihe nach und gib das Wort ein.</p></div>
 <div class="stage" id="st1"></div>
 <div class="cmap" data-spot="L"></div>
-<div class="dev"><div class="devbar"><span class="dots"><i></i><i></i><i></i></span><span>DATENSTROM · LIVE</span><span>●</span></div>
-<div class="devbody"><label>Geheimwort</label><div class="code" id="code"></div><div class="rain" id="rain"><canvas id="rainc" aria-hidden="true"></canvas></div><button class="cta" id="b1">Code prüfen</button><div class="msg" id="m1"></div></div></div>
+<div class="dev"><div class="devbar"><span class="dots"><i></i><i></i><i></i></span><span>DECODER · V1.3</span><span>●</span></div>
+<div class="devbody"><label>Geheimwort</label><div class="code" id="code"></div><button class="cta" id="b1">Code prüfen</button><div class="msg" id="m1"></div></div></div>
 </div>
 
 <div id="l2" class="lv hide">
-<div class="lhead"><span class="lnum" aria-hidden="true">02</span><div class="eyebrow">Prüfung 2 von 4</div><h2>Laser abschalten</h2><p>Vier Sicherungen halten das Lasergitter am Laufen. Auf deiner Karte steht, welche davon die Hauptsicherung ist. Tippe sie an.</p></div>
+<div class="lhead"><span class="lnum" aria-hidden="true">02</span><div class="eyebrow">Prüfung 2 von 4</div><h2>Laser abschalten</h2><p>Jede Buchse zeigt eine kleine Rechnung, das Ergebnis ist ihre Nummer. Stecke die Kabel nach dem Funkcode: erst Kabel antippen, dann Buchse.</p></div>
 <div class="stage" id="st2"></div>
 <div class="cmap" data-spot="B"></div>
 <div class="dev"><div class="devbar"><span class="dots"><i></i><i></i><i></i></span><span>SICHERUNG · LASERGITTER</span><span id="lz" style="color:var(--red)">● AKTIV</span></div>
-<div class="lroom" id="lroom"></div><div class="fuses" id="fuses"></div><div class="hide"><div class="board" id="board"><svg id="cables" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
-<div class="power"><span>LASER AUS</span><span class="m"><i id="pw"></i></span><span id="pwt">0/4</span></div></div>
+<div class="board" id="board"><svg id="cables" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="power"><span>STROM</span><span class="m"><i id="pw"></i></span><span id="pwt">0/4</span></div></div>
 <button class="cta" id="b2" disabled>Strom einschalten</button>
 <div class="msg" id="m2"></div>
 </div>
@@ -422,7 +419,7 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--acc);box-shadow:0
 </div>
 
 <div id="l4" class="lv hide">
-<div class="lhead"><span class="lnum" aria-hidden="true">04</span><div class="eyebrow">Prüfung 4 von 4</div><h2>Der Tresor</h2><p>Der Tresorcode hat vier Ziffern und ist in der <b style="color:var(--ink)">Aktennummer</b> deiner Karte versteckt. Tippe ihn ins Tastenfeld.</p></div>
+<div class="lhead"><span class="lnum" aria-hidden="true">04</span><div class="eyebrow">Prüfung 4 von 4</div><h2>Der Tresor</h2><p>Der Tresorcode hat vier Ziffern und ist in der <b style="color:var(--ink)">Aktennummer</b> deiner Karte versteckt.</p></div>
 <div class="stage" id="st4"></div>
 <div class="cmap" data-spot="T"></div>
 <div class="dev"><div class="devbar"><span class="dots"><i></i><i></i><i></i></span><span>TRESOR · KLASSE 13</span><span id="vs" style="color:var(--red)">● GESPERRT</span></div>
@@ -436,7 +433,7 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--acc);box-shadow:0
 <g stroke="#8FA3C6" stroke-width="7" stroke-linecap="round"><line x1="130" y1="82" x2="130" y2="178"></line><line x1="82" y1="130" x2="178" y2="130"></line><line x1="96" y1="96" x2="164" y2="164"></line><line x1="164" y1="96" x2="96" y2="164"></line></g>
 <circle cx="130" cy="130" r="18" fill="#C6F432" opacity=".9"></circle><circle cx="130" cy="130" r="10" fill="#0A111E"></circle></g>
 </svg></div></div>
-<div class="wheels" id="wheels"></div><div class="lcd" id="lcd" aria-live="polite"></div><div class="keys" id="keys"></div>
+<div class="wheels" id="wheels"></div>
 <div class="led" id="led"><i></i><i></i><i></i></div>
 <button class="cta" id="b4">Tresor öffnen</button><div class="msg" id="m4"></div>
 </div></div>
@@ -536,7 +533,7 @@ $('snd').addEventListener('click',()=>{sound=!sound;$('wave').style.display=soun
 /* tips */
 const TIPS={
  1:['Innen links im Brief sind fünf Buchstaben orange und fett gedruckt.','Lies sie der Reihe nach: Das Wort hat mit roten Strahlen zu tun.'],
- 2:['Schau auf die Rückseite deiner Karte: Dort steht die Farbe der Hauptsicherung.','Es ist nur eine einzige Sicherung. Tippe die Farbe an, die auf der Karte steht.'],
+ 2:['Rechne jede Buchse aus: 2+2 = 4, 1+2 = 3, 5−4 = 1, 6÷3 = 2.','Der Funkcode steht auf der Rückseite: Unter jedem Farbpunkt steht die Nummer seiner Buchse.'],
  3:['Der Funkspruch steht innen rechts im Einsatzplan. Zahl 20 ist der Buchstabe T.','Das Wort hat drei Buchstaben und ist beim Fußball das Ziel.'],
  4:['Oben auf der Rückseite steht „Akte“ mit einer Nummer.','Lass den Schrägstrich weg: Die vier Ziffern sind der Code.']};
 const used={};
@@ -645,8 +642,8 @@ const confetti=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
 const RADIO_ICON='<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#C6F432" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M13 14v9M9 23h8"/><circle cx="13" cy="12" r="2.2" fill="#C6F432"/><path class="rw r1" d="M9.3 8.3a5.2 5.2 0 0 0 0 7.4M16.7 8.3a5.2 5.2 0 0 1 0 7.4"/><path class="rw r2" d="M6.2 5.2a9.6 9.6 0 0 0 0 13.6M19.8 5.2a9.6 9.6 0 0 1 0 13.6"/></svg>';
 const COMM=`<div class="comm"><span class="jf">${RADIO_ICON}</span><div><small>ZENTRALE · ASSISTENT VON AGENT J. <i></i></small><p class="ct"></p></div></div>`;
 [1,2,3,4,5,6].forEach(n=>{$('st'+n).innerHTML=COMM});
-const MSG={1:()=>`Zentrale an Agent ${name.split(' ')[0]}. Hier spricht der Assistent von Agent J. Deine Einladungskarte ist dein Werkzeug. Fang das Geheimwort aus dem Datenstrom!`,
-  2:()=>'Sehr gut. Jetzt versperrt ein Lasergitter den Gang. Deine Karte verrät dir, welche Sicherung du abschalten musst.',
+const MSG={1:()=>`Zentrale an Agent ${name.split(' ')[0]}. Hier spricht der Assistent von Agent J. Deine Einladungskarte ist dein Werkzeug. Finde das Geheimwort im Brief!`,
+  2:()=>'Sehr gut. Jetzt versperrt ein Lasergitter den Gang. Rechne die Buchsen aus und steck die Kabel nach dem Funkcode auf deiner Karte.',
   3:()=>'Die Laser sind aus! Wir haben einen Funkspruch abgefangen. Entschlüssle die drei Zahlen mit der Codetabelle.',
   4:()=>'Letzte Hürde: der Tresor. Die Aktennummer auf deiner Karte ist der Code.',
   5:()=>'Mission erfüllt. Agent J. braucht jetzt nur noch deine Zusage. Zentrale, Ende.',
@@ -654,51 +651,12 @@ const MSG={1:()=>`Zentrale an Agent ${name.split(' ')[0]}. Hier spricht der Assi
 let tw=null;
 const talk=n=>{const st=$('st'+n),p=st.querySelector('.ct'),t=MSG[n]();clearInterval(tw);let i=0;p.textContent='';st.classList.add('live');tw=setInterval(()=>{i+=2;p.textContent=t.slice(0,i);if(i>=t.length){clearInterval(tw);st.classList.remove('live')}},24)};
 
-/* --- Spiel 1: Datenstrom --- */
-const rainEl=$('rain');let orbs=[],li=0,raf1=0;
-boxes.forEach(b=>{b.readOnly=true;b.tabIndex=-1});
-const LET=[...WORD,...[...'TOKMBNIUPD'].filter(c=>!WORD.includes(c)).slice(0,7)];
-function g1tap(o){if(!o.on||li>=WORD.length)return;
-  if(o.c===WORD[li]){o.on=false;o.el.classList.add('gone');o.el.style.transform=`translate(${o.x}px,${o.y-50}px) scale(1.7)`;boxes[li].value=o.c;boxes[li].classList.add('pick');li++;sfx.ok();buzz(40);say('m1','',true);if(li===WORD.length)setTimeout(()=>$('b1').click(),400)}
-  else{fails++;sfx.bad();o.el.classList.add('no');setTimeout(()=>o.el.classList.remove('no'),450);say('m1','Das ist nicht der nächste Buchstabe. Schau in den Brief!',false)}}
-function g1start(){rainEl.querySelectorAll('.orb').forEach(o=>o.remove());li=0;const W=rainEl.clientWidth,H=rainEl.clientHeight,S=58;
-  orbs=LET.map(c=>{const el=document.createElement('button');el.className='orb';el.textContent=c;el.setAttribute('aria-label','Buchstabe '+c);rainEl.appendChild(el);
-    const o={c,el,x:Math.random()*(W-S),y:Math.random()*(H-S),vx:(Math.random()<.5?-1:1)*(.25+Math.random()*.4),vy:(Math.random()<.5?-1:1)*(.25+Math.random()*.4),on:true};
-    el.addEventListener('click',()=>g1tap(o));return o});
-  cancelAnimationFrame(raf1);const cv=$('rainc'),x=cv.getContext('2d');cv.width=W;cv.height=H;const cols=Array.from({length:Math.ceil(W/16)},()=>Math.random()*H);let n=0;
-  const f=()=>{if(cur!==1)return;if(n++%3===0){x.fillStyle='rgba(2,5,10,.2)';x.fillRect(0,0,W,H);x.fillStyle='rgba(198,244,50,.32)';x.font='12px monospace';cols.forEach((y,i)=>{x.fillText(String.fromCharCode(48+Math.random()*42|0),i*16,y);cols[i]=y>H+Math.random()*200?0:y+12})}
-    for(const o of orbs){if(!o.on)continue;o.x+=o.vx;o.y+=o.vy;if(o.x<0||o.x>W-S)o.vx*=-1;if(o.y<0||o.y>H-S)o.vy*=-1;o.el.style.transform=`translate(${o.x}px,${o.y}px)`}raf1=requestAnimationFrame(f)};f()}
-
-/* --- Spiel 2: Laserraum --- */
-const BEAMS={R:[[10,60,310,120],[30,170,290,40]],G:[[0,100,320,150],[60,10,250,190]],Y:[[20,30,300,160],[90,190,240,20]],B:[[0,140,320,70],[130,0,190,200]]};
-$('lroom').innerHTML=`<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#060A13"/><polygon points="0,0 320,0 210,50 110,50" fill="#0B1322"/><polygon points="0,200 320,200 210,150 110,150" fill="#0A1628"/><polygon points="0,0 110,50 110,150 0,200" fill="#0D182B"/><polygon points="320,0 210,50 210,150 320,200" fill="#0D182B"/>
-<rect x="110" y="50" width="100" height="100" fill="#101C32" stroke="#24344F"/><rect x="37" y="17" width="246" height="166" fill="none" stroke="rgba(130,160,200,.14)"/><rect x="73" y="33" width="174" height="134" fill="none" stroke="rgba(130,160,200,.14)"/>
-<path d="M0 200L110 150M320 200L210 150M107 200L145 150M213 200L175 150" stroke="rgba(198,244,50,.16)"/>
-<circle class="bdoor" cx="160" cy="104" r="34" fill="#16223A" stroke="#4A5E82" stroke-width="3"/><g stroke="#8FA3C6" stroke-width="4" stroke-linecap="round"><line x1="160" y1="84" x2="160" y2="124"/><line x1="140" y1="104" x2="180" y2="104"/></g><circle cx="160" cy="104" r="7" fill="#C6F432"/><circle class="bl" cx="160" cy="60" r="4"/>
-${COL.map(c=>BEAMS[c[0]].map((b,i)=>`<line class="lzb c${c[0]}" style="color:${c[2]};animation-delay:${i*.4}s" stroke="${c[2]}" x1="${b[0]}" y1="${b[1]}" x2="${b[2]}" y2="${b[3]}"/><circle cx="${b[0]}" cy="${b[1]}" r="3.5" fill="${c[2]}" class="lzb c${c[0]}" style="color:${c[2]}"/><circle cx="${b[2]}" cy="${b[3]}" r="3.5" fill="${c[2]}" class="lzb c${c[0]}" style="color:${c[2]}"/>`).join('')).join('')}
-<rect class="alm" width="320" height="200" fill="#FF2E3A" opacity="0"/></svg>`;
-const FUSE='B';let fdone=false;               // Farbe auf der Karte: B = Blau
-$('fuses').innerHTML=COL.map(c=>`<button class="fuse" data-f="${c[0]}" style="--c:${c[2]}" aria-label="Sicherung ${c[1]}"><i></i><span>${c[1]}</span></button>`).join('');
-$('fuses').addEventListener('click',e=>{const b=e.target.closest('.fuse');if(!b||fdone)return;const k=b.dataset.f;
-  if(k===FUSE){fdone=true;sfx.ok();buzz(60);say('m2','',true);
-    ['R','G','Y','B'].forEach((c,i)=>setTimeout(()=>{document.querySelectorAll('.lzb.c'+c).forEach(l=>l.classList.add('off'));document.querySelector('.fuse[data-f="'+c+'"]').classList.add('off');tone(1400-i*150,.08,'square',.04);conn[c]=WIRES[c];draw()},250+i*280));
-    setTimeout(()=>{$('lroom').classList.add('clear');$('b2').click()},1500)}
-  else{fails++;sfx.bad();const r=$('lroom');r.classList.remove('alarm');void r.offsetWidth;r.classList.add('alarm');say('m2','Alarm! Das war die falsche Sicherung. Schau auf deine Karte.',false)}});
-
 /* --- Spiel 3: Codetabelle + Funksignal --- */
 let wraf=0;
 function wave(){cancelAnimationFrame(wraf);const p=$('wv'),COLS=['#FF3B47','#FF8A3D','#EAB308','#3DDC84'];
   const f=t=>{if(cur!==3)return;const k=dec.filter(Boolean).length,nz=[1,.6,.3,0][k];let d='';
     for(let x=0;x<=204;x+=4){const y=20+Math.sin(x*.07+t*.004)*9*(1-nz*.5)+nz*(Math.sin(x*.9+t*.03)*5+Math.sin(x*.37-t*.021)*4+(Math.random()-.5)*5);d+=(x?'L':'M')+x+' '+y.toFixed(1)}
     p.setAttribute('d',d);p.setAttribute('stroke',COLS[k]);wraf=requestAnimationFrame(f)};wraf=requestAnimationFrame(f)}
-
-/* --- Spiel 4: Tastenfeld --- */
-let kc='',kbusy=false;
-const lcd=()=>{$('lcd').innerHTML=[0,1,2,3].map(i=>(i===2?'<i>/</i>':'')+`<b class="${kc[i]?'f':''}">${kc[i]||'_'}</b>`).join('')};lcd();
-$('keys').innerHTML=[1,2,3,4,5,6,7,8,9,'C',0,'<'].map(k=>`<button data-k="${k}"${k==='C'?' class="fn" aria-label="Alles löschen"':k==='<'?' class="fn" aria-label="Letzte Ziffer löschen"':''}>${k==='<'?'⌫':k}</button>`).join('');
-$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||kbusy)return;const k=b.dataset.k;tone(1500,.03,'square',.025);
-  if(k==='C')kc='';else if(k==='<')kc=kc.slice(0,-1);else if(kc.length<4)kc+=k;lcd();
-  if(kc.length===4){kbusy=true;setTimeout(()=>{[...kc].forEach((d,i)=>{dg[i]=+d});$('b4').click();if(kc!==SAFE){kc='';lcd();kbusy=false}},350)}});
 
 /* --- Bonus: Elfmeter --- */
 $('pitch').innerHTML=`<svg id="pks" viewBox="0 0 320 360" role="img" aria-label="Fußballtor mit Torwart"><defs><linearGradient id="pk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1830"/><stop offset="1" stop-color="#050A14"/></linearGradient><linearGradient id="pk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11552F"/><stop offset="1" stop-color="#062012"/></linearGradient><pattern id="net" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0L10 10M10 0L0 10" stroke="rgba(238,242,247,.24)" stroke-width=".8"/></pattern></defs>
@@ -720,7 +678,7 @@ $('pks').addEventListener('click',e=>{const r=$('pks').getBoundingClientRect();s
 $('bshoot').addEventListener('click',()=>shoot(Math.random()<.5?84:236,104));
 
 /* --- Hooks --- */
-function v3level(n){talk(n);if(n===1)g1start();if(n===3)wave()}
+function v3level(n){talk(n);if(n===3)wave()}
 function v3show(id){const w=$('wipe');w.classList.remove('go');void w.offsetWidth;w.classList.add('go');if(id==='s5')talk(5);if(id==='pk')talk(6)}
 function v3final(){const sc=fails+hints,n=sc===0?3:sc<4?2:1;
   $('stars').innerHTML=[0,1,2].map(i=>`<svg class="${i<n?'on':''}" style="animation-delay:${.3+i*.25}s" width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>`).join('')}
