@@ -400,6 +400,13 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--acc);box-shadow:0
   @keyframes kbzd{from{transform:scale(1.22)}to{transform:scale(1.12)}}
 }
 
+/* Ton-Knopf links unten, damit die Netlify-Box ihn nicht verdeckt; unten mehr Platz */
+.snd{right:auto;left:14px}
+.app{padding-bottom:max(110px,calc(env(safe-area-inset-bottom) + 96px))}
+/* kompaktere Kopfzeilen der Pruefungen */
+.lhead p{margin-top:8px}
+.cmap{margin:10px 0 12px}
+
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -456,7 +463,7 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--acc);box-shadow:0
 <div class="nodes" id="nodes"><div class="fill" id="nfill" style="width:0"></div><div class="nd"><b>1</b>Code</div><div class="nd"><b>2</b>Kabel</div><div class="nd"><b>3</b>Funk</div><div class="nd"><b>4</b>Tresor</div></div>
 
 <div id="l1" class="lv hide">
-<div class="lhead"><span class="lnum" aria-hidden="true">01</span><div class="eyebrow">Prüfung 1 von 4</div><h2>Das Geheimwort</h2><p>Im Brief deiner Einladung sind fünf Buchstaben farbig markiert. Lies sie der Reihe nach und gib das Wort ein.</p></div>
+<div class="lhead"><span class="lnum" aria-hidden="true">01</span><div class="eyebrow">Prüfung 1 von 4</div><h2>Das Geheimwort</h2><p>Fünf markierte Buchstaben im Brief ergeben das Wort.</p></div>
 <div class="stage" id="st1"></div>
 <div class="cmap" data-spot="L"></div>
 <div class="dev"><div class="devbar"><span class="dots"><i></i><i></i><i></i></span><span>DECODER · V1.3</span><span>●</span></div>
@@ -464,7 +471,7 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--acc);box-shadow:0
 </div>
 
 <div id="l2" class="lv hide">
-<div class="lhead"><span class="lnum" aria-hidden="true">02</span><div class="eyebrow">Prüfung 2 von 4</div><h2>Laser abschalten</h2><p>Jede Buchse zeigt eine kleine Rechnung, das Ergebnis ist ihre Nummer. Stecke die Kabel nach dem Funkcode: erst Kabel antippen, dann Buchse.</p></div>
+<div class="lhead"><span class="lnum" aria-hidden="true">02</span><div class="eyebrow">Prüfung 2 von 4</div><h2>Laser abschalten</h2><p>Erst ein Kabel antippen, dann die passende Buchse.</p></div>
 <div class="stage" id="st2"></div>
 <div class="cmap" data-spot="B"></div>
 <div class="dev"><div class="devbar"><span class="dots"><i></i><i></i><i></i></span><span>SICHERUNG · LASERGITTER</span><span id="lz" style="color:var(--red)">● AKTIV</span></div>
@@ -475,7 +482,7 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--acc);box-shadow:0
 </div>
 
 <div id="l3" class="lv hide">
-<div class="lhead"><span class="lnum" aria-hidden="true">03</span><div class="eyebrow">Prüfung 3 von 4</div><h2>Der Funkspruch</h2><p>Auf deiner Karte steht ein abgefangener Funkspruch aus drei Zahlen. Jede Zahl ist ein Buchstabe. Tippe in der Codetabelle auf die passenden Buchstaben.</p></div>
+<div class="lhead"><span class="lnum" aria-hidden="true">03</span><div class="eyebrow">Prüfung 3 von 4</div><h2>Der Funkspruch</h2><p>Jede Zahl ist ein Buchstabe. Tipp sie in der Tabelle an.</p></div>
 <div class="stage" id="st3"></div>
 <div class="cmap" data-spot="R"></div>
 <div class="dev"><div class="devbar"><span class="dots"><i></i><i></i><i></i></span><span>FUNKDECODER · A=1</span><span>●</span></div>
@@ -483,7 +490,7 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--acc);box-shadow:0
 </div>
 
 <div id="l4" class="lv hide">
-<div class="lhead"><span class="lnum" aria-hidden="true">04</span><div class="eyebrow">Prüfung 4 von 4</div><h2>Der Tresor</h2><p>Der Tresorcode hat vier Ziffern und ist in der <b style="color:var(--ink)">Aktennummer</b> deiner Karte versteckt.</p></div>
+<div class="lhead"><span class="lnum" aria-hidden="true">04</span><div class="eyebrow">Prüfung 4 von 4</div><h2>Der Tresor</h2><p>Dreh die Räder auf die <b style="color:var(--ink)">Aktennummer</b> deiner Karte.</p></div>
 <div class="stage" id="st4"></div>
 <div class="cmap" data-spot="T"></div>
 <div class="dev"><div class="devbar"><span class="dots"><i></i><i></i><i></i></span><span>TRESOR · KLASSE 13</span><span id="vs" style="color:var(--red)">● GESPERRT</span></div>
@@ -636,7 +643,7 @@ boxes.forEach((b,i)=>{
   b.addEventListener('paste',e=>{e.preventDefault();const t=(e.clipboardData.getData('text')||'').toUpperCase().replace(/[^A-Z]/g,'');[...t].slice(0,boxes.length).forEach((c,j)=>{boxes[j].value=c});boxes[Math.min(t.length,boxes.length-1)].focus()});
 });
 $('b1').addEventListener('click',()=>{const v=boxes.map(b=>b.value).join('');
-  if(v===WORD){boxes.forEach((b,i)=>setTimeout(()=>b.classList.add('ok'),i*70));say('m1','',true);setTimeout(()=>stamp('ZUGANG GEWÄHRT','PRÜFUNG 1 BESTANDEN',()=>level(2)),450)}
+  if(v===WORD){boxes.forEach((b,i)=>setTimeout(()=>b.classList.add('ok'),i*70));$('b1').disabled=true;say('m1','',true);setTimeout(()=>stamp('ZUGANG GEWÄHRT','PRÜFUNG 1 BESTANDEN',()=>level(2)),450)}
   else{fails++;sfx.bad();shake($('code'));say('m1',v.length<WORD.length?'Es fehlen noch Buchstaben.':'Falsches Geheimwort. Schau dir die markierten Buchstaben genau an.',false)}});
 
 /* 2: wires */
@@ -655,7 +662,7 @@ $('board').addEventListener('click',e=>{const p=e.target.closest('.plug'),s=e.ta
   else if(s&&sel){const n=+s.dataset.s;for(const k in conn)if(conn[k]===n)delete conn[k];conn[sel]=n;sel=null;tone(1400,.05,'square',.03)}
   document.querySelectorAll('.sock').forEach(x=>x.classList.remove('good'));draw()});
 $('b2').addEventListener('click',()=>{const wrong=Object.keys(conn).filter(k=>conn[k]!==WIRES[k]);
-  if(!wrong.length){document.querySelectorAll('.sock').forEach((x,i)=>setTimeout(()=>x.classList.add('good'),i*90));$('lz').textContent='● AUS';$('lz').style.color='var(--ok)';say('m2','',true);setTimeout(()=>stamp('LASER AUS','PRÜFUNG 2 BESTANDEN',()=>level(3)),1300);return}
+  if(!wrong.length){document.querySelectorAll('.sock').forEach((x,i)=>setTimeout(()=>x.classList.add('good'),i*90));$('lz').textContent='● AUS';$('lz').style.color='var(--ok)';$('b2').disabled=true;say('m2','',true);setTimeout(()=>stamp('LASER AUS','PRÜFUNG 2 BESTANDEN',()=>level(3)),1300);return}
   fails++;sfx.bad();shake($('board'));say('m2',(wrong.length===1?'1 Kabel steckt':wrong.length+' Kabel stecken')+' falsch. Kurzschluss! Die falschen wurden gezogen.',false);wrong.forEach(k=>delete conn[k]);draw()});
 
 /* 3: radio decoder */
@@ -666,7 +673,7 @@ const paint=()=>{document.querySelectorAll('.slot button').forEach((b,i)=>{b.tex
 $('slots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;act=+b.dataset.i;sfx.tap();paint()});
 $('cipher').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dec[act]=b.dataset.k;b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),250);act=Math.min(2,act+(dec[act]?1:0));const f=dec.findIndex(x=>!x);if(f>=0)act=f;tone(1200,.04,'square',.025);paint()});
 $('del').addEventListener('click',()=>{let i=dec.map(Boolean).lastIndexOf(true);if(i>=0){dec[i]='';act=i;sfx.tap();paint()}});
-$('b3').addEventListener('click',()=>{const v=dec.join('');if(v===RADIO){document.querySelectorAll('.slot button').forEach(b=>b.classList.add('ok'));say('m3','',true);setTimeout(()=>stamp('FUNK ENTSCHLÜSSELT','PRÜFUNG 3 BESTANDEN',()=>level(4)),450)}
+$('b3').addEventListener('click',()=>{const v=dec.join('');if(v===RADIO){document.querySelectorAll('.slot button').forEach(b=>b.classList.add('ok'));$('b3').disabled=true;say('m3','',true);setTimeout(()=>stamp('FUNK ENTSCHLÜSSELT','PRÜFUNG 3 BESTANDEN',()=>level(4)),450)}
   else{fails++;sfx.bad();shake($('slots'));say('m3',v.length<3?'Es fehlen noch Buchstaben.':'Das ist nicht der Funkspruch. Prüf jede Zahl noch einmal.',false)}});
 
 /* 4: vault */
@@ -676,7 +683,7 @@ let rot=0;
 $('wheels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,d=+b.dataset.d;dg[i]=(dg[i]+d+10)%10;rot+=d*36;$('vspin').style.transform=`rotate(${rot}deg)`;const sp=$('g'+i);
   sp.style.transition='none';sp.style.transform=`translateY(${d>0?40:-40}%)`;sp.style.opacity=0;sp.textContent=dg[i];void sp.offsetWidth;sp.style.transition='';sp.style.transform='';sp.style.opacity=1;tone(1500,.03,'square',.025)});
 $('b4').addEventListener('click',()=>{if(dg.join('')===SAFE){clearInterval(tick);const ms=Date.now()-t0;$('t5').textContent=fmt(ms);$('final').textContent=fmt(ms);
-    $('led').classList.add('ok');$('vs').textContent='● OFFEN';$('vs').style.color='var(--ok)';rot+=540;$('vspin').style.transform=`rotate(${rot}deg)`;tone(220,.08,'square',.06);setTimeout(()=>tone(330,.08,'square',.06),90);
+    $('led').classList.add('ok');$('b4').disabled=true;$('vs').textContent='● OFFEN';$('vs').style.color='var(--ok)';rot+=540;$('vspin').style.transform=`rotate(${rot}deg)`;tone(220,.08,'square',.06);setTimeout(()=>tone(330,.08,'square',.06),90);
     setTimeout(()=>{$('vault').classList.add('open');$('vwrap').classList.add('open');sfx.win();buzz([100,50,200])},550);
     setTimeout(()=>stamp('TRESOR OFFEN','ALLE PRÜFUNGEN BESTANDEN',()=>show('pk')),2900)}
   else{fails++;sfx.bad();shake($('vault'));say('m4','Falscher Code. Schau dir die Aktennummer auf der Rückseite genau an.',false)}});
