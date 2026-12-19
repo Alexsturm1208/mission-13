@@ -43,7 +43,8 @@ export default async (req, context) => {
 
   const id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
   await getStore({ name: "anmeldungen", consistency: "strong" }).setJSON(id, entry);
-  return json(200, { ok: true });
+  // Rückmeldung nur mit den eigenen Daten des Absenders (zur Kontrolle)
+  return json(200, { ok: true, erfasst: { ip: entry.ip ? "ja" : "nein", ort: entry.ort || "" } });
 };
 
 export const config = { path: "/api/rsvp" };
