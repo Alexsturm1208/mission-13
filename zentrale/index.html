@@ -165,7 +165,7 @@ function render(){
   $('sy').textContent=yes.length;$('sn').textContent=no.length;$('sa').textContent=n;
   $('by').style.width=n?yes.length/n*100+'%':0;$('bn').style.width=n?no.length/n*100+'%':0;
   const ts=ITEMS.filter(e=>e.seconds>0);$('sz').textContent=ts.length?fmt(Math.round(ts.reduce((a,e)=>a+e.seconds,0)/ts.length)):'–';
-  $('upd').textContent='Stand: '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr';
+  $('upd').textContent='Stand: '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr · Version 3 (mit IP/Ort)';
 
   const L=$('list');L.replaceChildren();
   if(!n)L.append(el('div','empty','Noch keine Anmeldungen. Sobald jemand die Mission schafft, erscheint er hier.'));
