@@ -58,6 +58,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--org);outline-of
 .del{min-height:34px;width:36px;padding:0;color:var(--mute);font-size:16px}
 .del:hover{color:var(--red);border-color:rgba(255,59,71,.6)}
 .empty{padding:28px 8px;text-align:center;color:var(--mute)}
+.geo{display:flex;flex-direction:column;gap:1px;margin-top:4px;font:500 11px "JetBrains Mono";color:#A9B6C8}
+.geo .ip{color:var(--mute);font-size:10px;word-break:break-all}
 .c5{display:flex;gap:6px;justify-content:flex-end}
 .del:first-child:hover{color:var(--acc);border-color:rgba(198,244,50,.6)}
 .row.editing{display:block;background:rgba(198,244,50,.04);border-radius:14px;padding:14px;border:1px solid rgba(198,244,50,.3)}
@@ -178,6 +180,7 @@ function render(){
     const b=el('button','del','✕');b.title='Eintrag löschen';b.setAttribute('aria-label','Eintrag von '+e.name+' löschen');b.addEventListener('click',()=>del(e));
     c5.append(ed,b);
     if(e.edited)c1.append(el('div','when','bearbeitet '+when(e.edited)));
+    if(e.ort||e.ip){const g=el('div','geo');g.append(el('span',null,'📍 '+(e.ort||'Ort unbekannt')));if(e.ip)g.append(el('span','ip','IP '+e.ip));c1.append(g)}
     row.append(c1,c2,c3,c4,c5);L.append(row);
   }
 
@@ -220,8 +223,8 @@ async function del(e){
 
 function csv(){
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const rows=[['Vorname','Zusage','Telefon Eltern','Gut zu wissen','Spielzeit','Fehler','Tipps','Angemeldet am']]
-    .concat(ITEMS.map(e=>[e.name,e.rsvp?'Ja':'Nein',e.tel,e.note,e.seconds?fmt(e.seconds):'',e.fails,e.hints,when(e.ts)]));
+  const rows=[['Vorname','Zusage','Telefon Eltern','Gut zu wissen','Spielzeit','Fehler','Tipps','Angemeldet am','Ort (aus IP)','IP-Adresse']]
+    .concat(ITEMS.map(e=>[e.name,e.rsvp?'Ja':'Nein',e.tel,e.note,e.seconds?fmt(e.seconds):'',e.fails,e.hints,when(e.ts),e.ort||'',e.ip||'']));
   const blob=new Blob(['﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mission13-anmeldungen.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }

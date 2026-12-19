@@ -407,6 +407,9 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--acc);box-shadow:0
 .lhead p{margin-top:8px}
 .cmap{margin:10px 0 12px}
 
+/* Hinweis IP/Ort auf der Anmeldeseite */
+.privacy{margin:10px 2px 0;font-size:11.5px;line-height:1.45;color:#7F8EA3;text-align:center}
+
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -533,7 +536,7 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--acc);box-shadow:0
 <div class="fld" id="telf"><label for="tel">Telefon deiner Eltern</label><input class="f" id="tel" type="tel" autocomplete="tel" placeholder="für Rückfragen und Abholung"></div>
 <div class="fld"><label for="note">Gut zu wissen</label><textarea class="f" id="note" placeholder="Allergien, Abholung … (optional)"></textarea></div>
 <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><button class="cta" id="b5">Anmeldung absenden</button>
-<div class="msg" id="m5"></div>
+<div class="msg" id="m5"></div><p class="privacy">Zum Schutz vor gefälschten Anmeldungen speichern wir mit deiner Anmeldung die IP-Adresse und den ungefähren Ort (aus der IP, kein GPS). Das sieht nur die Einsatzleitung, und es wird nach der Party gelöscht.</p>
 <a id="fallback" class="cta hide" style="display:grid;place-items:center;text-decoration:none" href="#">Anmeldung im Formular bestätigen</a>
 </div></div>
 </section>

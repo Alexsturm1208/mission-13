@@ -11,7 +11,7 @@ const json = (status, body) =>
 const clip = (v, n) => String(v ?? "").trim().slice(0, n);
 const int = (v, max) => Math.max(0, Math.min(max, Math.round(Number(v) || 0)));
 
-export default async (req) => {
+export default async (req, context) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (req.method !== "POST") return json(405, { ok: false, error: "Nur POST erlaubt" });
 
@@ -32,6 +32,12 @@ export default async (req) => {
     fails: int(d.fails, 999),
     hints: int(d.hints, 99),
     ts: new Date().toISOString(),
+    // Zur Absicherung gegen gefälschte Anmeldungen: IP und ungefährer Ort (aus der IP, kein GPS)
+    ip: clip(context?.ip, 64),
+    ort: clip(
+      [context?.geo?.city, context?.geo?.subdivision?.name, context?.geo?.country?.code].filter(Boolean).join(", "),
+      120
+    ),
   };
   if (entry.name.length < 2) return json(400, { ok: false, error: "Name fehlt" });
 
